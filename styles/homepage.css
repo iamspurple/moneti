@@ -1,0 +1,1061 @@
+.hero {
+  container-type: inline-size;
+  font:
+    16px/1.2 Inter,
+    system-ui,
+    sans-serif;
+}
+
+.hero :focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+.slider {
+  --slider-radius: 3.48cqw;
+  --hero-cta-width: 27.49cqw;
+  --hero-cta-height: 15.23cqw;
+  --hero-cta-radius: 2.9cqw;
+  position: relative;
+}
+
+.slider-track {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1379 / 579;
+  border-radius: var(--slider-radius);
+  color: white;
+}
+
+@media (width > 1023px) {
+  .slider-track {
+    --cutout-gap: 0.9cqw;
+    --cutout-width: calc(var(--hero-cta-width) + var(--cutout-gap));
+    --cutout-height: calc(var(--hero-cta-height) + var(--cutout-gap));
+    --cutout-radius: calc(var(--hero-cta-radius) + var(--cutout-gap));
+    --outer-corner-size: calc(var(--slider-radius) + 1px);
+    --inner-corner-size: calc(var(--cutout-radius) + 1px);
+    --solid: linear-gradient(black 0 0);
+    --outer-corner: radial-gradient(
+      circle at 1px 1px,
+      black calc(var(--slider-radius) - 0.5px),
+      transparent calc(var(--slider-radius) + 0.5px)
+    );
+    --inner-corner: radial-gradient(
+      circle at bottom right,
+      transparent calc(var(--cutout-radius) - 0.5px),
+      black calc(var(--cutout-radius) + 0.5px)
+    );
+
+    /* Overlap the corner masks and rectangles to avoid subpixel seams. */
+    mask:
+      var(--solid) top left / 100%
+        calc(100% - var(--cutout-height) - var(--slider-radius)),
+      var(--solid) top left / calc(100% - var(--slider-radius))
+        calc(100% - var(--cutout-height)),
+      var(--solid) top left /
+        calc(100% - var(--cutout-width) - var(--slider-radius)) 100%,
+      var(--solid) top left / calc(100% - var(--cutout-width))
+        calc(100% - var(--slider-radius)),
+      var(--outer-corner) right 0 bottom var(--cutout-height) /
+        var(--outer-corner-size) var(--outer-corner-size),
+      var(--outer-corner) right var(--cutout-width) bottom 0 /
+        var(--outer-corner-size) var(--outer-corner-size),
+      var(--inner-corner) right calc(var(--cutout-width) - var(--cutout-radius))
+        bottom calc(var(--cutout-height) - var(--cutout-radius)) /
+        var(--inner-corner-size) var(--inner-corner-size);
+    mask-repeat: no-repeat;
+  }
+}
+
+.slider-item {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 5.22cqw 6.67cqw;
+}
+
+.slider-item[inert] {
+  z-index: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slider-item {
+    transition: opacity 360ms ease;
+  }
+
+  .slider-item[inert] {
+    transition:
+      opacity 0s 360ms,
+      visibility 0s 360ms;
+  }
+}
+
+.slider-item-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider-item-content {
+  max-width: 30.24cqw;
+}
+
+.slider-item-title {
+  font-size: 5.22cqw;
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.slider-item-subtitle {
+  margin-top: 1.16cqw;
+  font-size: 2.32cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.slider-item-desc {
+  margin-top: 2.9cqw;
+  color: rgb(255 255 255 / 67%);
+  font-size: 1.74cqw;
+  letter-spacing: -0.01em;
+}
+
+.slider-item-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: 15.81cqw;
+  min-height: 4.64cqw;
+  padding-inline: 20px;
+  border-radius: 999px;
+  background: var(--color-orange);
+  color: white;
+  font-size: max(14px, 1.3cqw);
+  font-weight: 600;
+}
+
+.slider-controls:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  top: calc(4.35cqw - 12px);
+  right: calc(4.06cqw - 8px);
+  display: flex;
+}
+
+.slider-controls button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.slider-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 40%);
+}
+
+.slider-dot[aria-current]::before {
+  width: 14px;
+  background: white;
+}
+
+.slider-controls button:focus-visible,
+.slider-item-link:focus-visible {
+  outline-color: white;
+}
+
+.hero-cta {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: 8px;
+  width: var(--hero-cta-width);
+  height: var(--hero-cta-height);
+  padding: 2.32cqw;
+  border-radius: var(--hero-cta-radius);
+  background: var(--color-accent);
+  color: white;
+}
+
+.hero-cta-title {
+  grid-column: 1 / -1;
+  align-self: start;
+  max-width: 7.75em;
+  font:
+    500 2.03cqw/1.1 "Helvetica Neue",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.hero-cta-desc {
+  align-self: center;
+  color: rgb(255 255 255 / 75%);
+  font-size: 1.45cqw;
+}
+
+.hero-cta-btn {
+  display: grid;
+  place-items: center;
+  width: 3.48cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+}
+
+.hero-cta-btn img {
+  display: block;
+}
+
+.hero-categories {
+  margin-top: 20px;
+}
+
+.catalog,
+.reviews {
+  background: var(--color-lightgrey);
+  color: #0a0a0a;
+  font:
+    14px/1.4 Inter,
+    system-ui,
+    sans-serif;
+}
+
+.catalog {
+  margin-top: 32px;
+  padding: 72px 0 32px;
+}
+
+.catalog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.catalog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.catalog-title,
+.reviews-title {
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+.catalog-link,
+.reviews-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 16px;
+  background: #0a0a0a;
+  color: white;
+  font-weight: 500;
+}
+
+.reviews {
+  padding-top: 32px;
+}
+
+.reviews-inner {
+  display: grid;
+  grid-template: "title link" "content content" "note note" / 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.reviews-title {
+  grid-area: title;
+}
+
+.reviews-link {
+  grid-area: link;
+  min-width: 225px;
+  padding-inline: 12px;
+}
+
+.reviews-content {
+  grid-area: content;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.07fr);
+  gap: 12px;
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reviews-summary,
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 320px;
+  padding: 24px;
+  border-radius: 24px;
+}
+
+.reviews-summary {
+  background: var(--color-accent-20);
+  color: #096666;
+}
+
+.reviews-summary-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.reviews-summary-score {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.reviews-summary-value {
+  color: #0a0a0a;
+  font-size: 80px;
+  line-height: 1.1;
+}
+
+.reviews-summary-scale {
+  padding-bottom: 4px;
+}
+
+.reviews-summary-stars,
+.review-card-stars {
+  color: var(--color-orange);
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.reviews-summary-stars {
+  display: block;
+  margin-top: 8px;
+}
+
+.reviews-summary-info {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.reviews-summary-count {
+  font-weight: 500;
+}
+
+.reviews-summary-business {
+  font-size: 12px;
+}
+
+.review-card {
+  height: 100%;
+  gap: 24px;
+  background: white;
+}
+
+.review-card-quote {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.review-card-footer {
+  display: grid;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.review-card-author,
+.review-card-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.review-card-avatar {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-accent-light);
+  color: #096666;
+}
+
+.review-card-date,
+.reviews-note {
+  color: #5c666b;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.review-card-date {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.review-card-link {
+  justify-content: space-between;
+  min-height: 24px;
+  color: #096666;
+}
+
+.reviews-note {
+  grid-area: note;
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    margin-top: 16px;
+  }
+
+  .slider-track {
+    aspect-ratio: auto;
+    height: clamp(360px, 113cqw, 430px);
+    border-radius: 24px;
+  }
+
+  .slider-track {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .slider-item {
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px;
+    background: #080403;
+  }
+
+  .slider-item-image {
+    height: 76%;
+    object-position: 77% top;
+  }
+
+  .slider-item::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 49%,
+      rgb(8 4 3 / 24%) 60%,
+      #080403 76%
+    );
+    content: "";
+  }
+
+  .slider-item-content,
+  .slider-item-link {
+    position: relative;
+  }
+
+  .slider-item-content {
+    max-width: 100%;
+  }
+
+  .slider-item-title {
+    font-size: clamp(24px, 8.2cqw, 36px);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .slider-item-subtitle {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .slider-item-desc {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .slider-item-link {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .slider-controls:not([hidden]) {
+    top: 12px;
+    right: 12px;
+  }
+
+  .hero-cta {
+    position: static;
+    grid-template: "title arrow" auto "desc arrow" auto / minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    min-height: 110px;
+    margin-top: 28px;
+    padding: 16px 24px 16px 16px;
+    border-radius: 20px;
+    background: #55b5b9;
+  }
+
+  .hero-cta-title {
+    grid-area: title;
+    max-width: 100%;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .hero-cta-desc {
+    grid-area: desc;
+    font-size: 14px;
+  }
+
+  .hero-cta-btn {
+    grid-area: arrow;
+    width: 44px;
+  }
+
+  .hero-cta-btn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .hero-categories {
+    margin-top: 28px;
+  }
+
+  .hero-category {
+    background: white;
+  }
+
+  .catalog {
+    margin-top: 64px;
+    padding: 0;
+  }
+
+  .catalog-header {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .catalog-content {
+    gap: 28px;
+  }
+
+  .catalog-title,
+  .reviews-title {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: 0;
+  }
+
+  .catalog-link {
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 42px;
+    padding-inline: 14px;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+
+  .reviews {
+    padding-top: 32px;
+  }
+
+  .reviews-inner {
+    grid-template: "title" "content" "link" "note" / minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .reviews-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .reviews-summary {
+    display: grid;
+    grid-template: "rating title" auto "rating info" auto / auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 8px clamp(16px, 6vw, 32px);
+    min-height: 100px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .reviews-summary-title {
+    grid-area: title;
+    font-size: 14px;
+  }
+
+  .reviews-summary-rating {
+    grid-area: rating;
+  }
+
+  .reviews-summary-value {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .reviews-summary-info {
+    grid-area: info;
+    margin-top: 0;
+    font-size: 12px;
+  }
+
+  .reviews-summary-count {
+    font-weight: 400;
+  }
+
+  .reviews-summary-scale,
+  .reviews-summary-stars,
+  .reviews-summary-business,
+  .review-card-avatar,
+  .review-card-link-icon,
+  .reviews-link-icon {
+    display: none;
+  }
+
+  .reviews-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 88%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .reviews-item {
+    scroll-snap-align: start;
+  }
+
+  .review-card {
+    gap: 14px;
+    min-height: 260px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .review-card-quote {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .review-card-footer {
+    gap: 12px;
+  }
+
+  .review-card-author {
+    font-weight: 600;
+  }
+
+  .review-card-date {
+    margin-top: 12px;
+  }
+
+  .reviews-link {
+    min-width: 0;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+}
+
+.weekly-auction {
+  position: relative;
+  border-radius: 32px;
+  background: #1d1d1d;
+  color: white;
+}
+
+.auction-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(175px, 0.95fr) minmax(0, 3fr);
+  gap: 24px;
+  padding: 48px;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 42% 88%, rgb(162 84 18 / 55%), transparent 53%),
+    linear-gradient(110deg, #070504 10%, #230d0c 41%, #272639 63%, #034748 100%);
+}
+
+.auction-heading h2 {
+  font-size: clamp(36px, 3.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.auction-heading h2 span {
+  display: block;
+}
+
+.auction-heading p {
+  margin-top: 24px;
+  color: rgb(255 255 255 / 65%);
+  font-size: 20px;
+}
+
+.auction-lots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.auction-lot {
+  min-width: 0;
+}
+
+.auction-lot-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(36px, auto) minmax(0, 1fr) auto;
+  gap: 4px;
+  min-height: 294px;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 12%);
+  color: white;
+}
+
+.auction-lot-card h3 {
+  max-width: 217px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.auction-lot-media {
+  position: relative;
+  min-height: 150px;
+}
+
+.auction-lot-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 217px);
+  max-height: 160px;
+  margin: auto;
+  object-fit: contain;
+}
+
+.auction-lot-media .auction-lot-image--maple {
+  max-width: min(100%, 200px);
+  max-height: 200px;
+}
+
+.auction-lot-bid {
+  display: grid;
+  gap: 2px;
+  padding-right: 42px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.auction-lot-bid small {
+  color: rgb(255 255 255 / 65%);
+  font-size: 11px;
+}
+
+.auction-lot-arrow,
+.auction-toggle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.auction-lot-arrow {
+  right: 8px;
+  bottom: 8px;
+  width: 54px;
+  height: 48px;
+  background: white;
+  color: #0a0a0a;
+}
+
+.auction-lot-arrow::after,
+.auction-toggle::after {
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  border-radius: 1px;
+  content: "";
+}
+
+.auction-lot-arrow::after {
+  transform: translateX(-2px) rotate(-45deg);
+}
+
+.auction-lot-time {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 18px;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.auction-lot-time span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 19%);
+}
+
+.auction-toggle {
+  z-index: 1;
+  top: 351px;
+  left: 44px;
+  background: rgb(255 255 255 / 13%);
+  color: white;
+  list-style: none;
+  cursor: pointer;
+}
+
+.auction-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.auction-toggle::after {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.auction-details[open] .auction-toggle::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.auction-description {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 260px);
+  align-items: center;
+  gap: 24px;
+  padding: 32px 48px;
+}
+
+.auction-description h3 {
+  margin-bottom: 8px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.auction-description p {
+  max-width: 800px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.auction-submit {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--color-orange);
+  color: white;
+  font-weight: 600;
+  text-align: center;
+}
+
+.weekly-auction :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .auction-banner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 16px;
+    background: #000 url("/assets/images/auction-mobile-bg.webp") center / 100%
+      100% no-repeat;
+  }
+
+  .weekly-auction:has(.auction-details[open]) .auction-banner {
+    border-radius: 24px;
+  }
+
+  .auction-heading {
+    padding-inline-end: 64px;
+  }
+
+  .auction-heading h2 {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 34px;
+    letter-spacing: normal;
+  }
+
+  .auction-heading h2 span {
+    display: inline;
+  }
+
+  .auction-heading p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .auction-toggle {
+    top: 20px;
+    right: 16px;
+    left: auto;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 15%);
+  }
+
+  .auction-toggle::after,
+  .auction-details[open] .auction-toggle::after {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: url("/assets/icons/auction-expand.svg") center no-repeat;
+    transform: none;
+  }
+
+  .auction-details[open] .auction-toggle::after {
+    background-image: url("/assets/icons/auction-collapse.svg");
+  }
+
+  .auction-lots {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(calc(100% - 32px), 272px);
+    gap: 12px;
+    padding-bottom: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .auction-lot {
+    scroll-snap-align: start;
+  }
+
+  .auction-lot-card {
+    grid-template-rows: minmax(40px, auto) 144px minmax(44px, auto);
+    gap: 12px;
+    min-height: 284px;
+    padding: 16px;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 10%);
+    backdrop-filter: blur(32px);
+  }
+
+  .auction-lot-card h3 {
+    max-width: none;
+    line-height: 20px;
+  }
+
+  .auction-lot-media {
+    min-height: 0;
+  }
+
+  .auction-lot-media img {
+    max-width: min(100%, 204px);
+    max-height: 142px;
+  }
+
+  .auction-lot-media .auction-lot-image--maple {
+    inset: 50% auto auto 50%;
+    max-width: min(100%, 204px);
+    max-height: 204px;
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .auction-lot-arrow {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+    background: url("/assets/icons/auction-lot-arrow.svg") center no-repeat;
+  }
+
+  .auction-lot-arrow::after {
+    content: none;
+  }
+
+  .auction-lot-bid {
+    gap: 4px;
+    padding-inline-end: 52px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .auction-lot-bid small {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .auction-lot-time {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .auction-lot-time span {
+    display: grid;
+    place-items: center;
+    min-width: 66px;
+    min-height: 26px;
+    line-height: 16px;
+  }
+
+  .auction-lot-time span:first-child {
+    min-width: 55px;
+  }
+
+  .auction-description {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .auction-description h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .auction-description p {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
