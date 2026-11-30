@@ -1,6 +1,6 @@
 @font-face {
   font-family: Inter;
-  src: url("/assets/fonts/InterVariable.woff2") format("woff2");
+  src: url("../assets/fonts/InterVariable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -81,10 +81,10 @@ img {
 }
 
 .header-top-location::before {
-  background: url(/assets/icons/nav-arrow.svg) center/contain no-repeat;
+  background: url(../assets/icons/nav-arrow.svg) center/contain no-repeat;
 }
 .header-top-phone::before {
-  background: url(/assets/icons/phone.svg) center/contain no-repeat;
+  background: url(../assets/icons/phone.svg) center/contain no-repeat;
 }
 
 .header {
@@ -755,7 +755,7 @@ img {
   }
 
   .header-top-location::before {
-    background-image: url(/assets/icons/location-pin.svg);
+    background-image: url(../assets/icons/location-pin.svg);
   }
 
   .header {
@@ -808,7 +808,7 @@ img {
     width: 24px;
     height: 24px;
     background: white;
-    mask: url(/assets/icons/sell-coin-close.svg) center / contain no-repeat;
+    mask: url(../assets/icons/sell-coin-close.svg) center / contain no-repeat;
     content: "";
   }
 

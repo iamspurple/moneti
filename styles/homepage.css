@@ -904,7 +904,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding: 20px 16px;
-    background: #000 url("/assets/images/auction-mobile-bg.webp") center / 100%
+    background: #000 url("../assets/images/auction-mobile-bg.webp") center / 100%
       100% no-repeat;
   }
 
@@ -946,12 +946,12 @@
     width: 24px;
     height: 24px;
     border: 0;
-    background: url("/assets/icons/auction-expand.svg") center no-repeat;
+    background: url("../assets/icons/auction-expand.svg") center no-repeat;
     transform: none;
   }
 
   .auction-details[open] .auction-toggle::after {
-    background-image: url("/assets/icons/auction-collapse.svg");
+    background-image: url("../assets/icons/auction-collapse.svg");
   }
 
   .auction-lots {
@@ -1006,7 +1006,7 @@
     bottom: 16px;
     width: 44px;
     height: 44px;
-    background: url("/assets/icons/auction-lot-arrow.svg") center no-repeat;
+    background: url("../assets/icons/auction-lot-arrow.svg") center no-repeat;
   }
 
   .auction-lot-arrow::after {
