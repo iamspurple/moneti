@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>О нас — монеты.рус</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/common-sections.css" />
+    <link rel="stylesheet" href="styles/about.css" />
+    <script src="scripts/mobile-menu.js" defer></script>
+    <script src="scripts/callback.js" defer></script>
+  </head>
+  <body>
+    <div class="header-top">
+      <div class="header-top-wrapper container">
+        <div class="header-top-location">Москва</div>
+        <a href="tel:+79808882199" class="header-top-phone"
+          >+7 (980) 888 21 99</a
+        >
+      </div>
+    </div>
+    <header class="header">
+      <div class="header-inner container">
+        <a href="./" class="header-logo">
+          <img
+            src="assets/icons/logo.svg"
+            width="188"
+            height="31"
+            alt="монеты.рус"
+          />
+        </a>
+
+        <div class="header-catalog">
+          <a href="catalog.html" class="header-catalog-btn">
+            Каталог
+            <img
+              src="assets/icons/chevron-revert.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+          </a>
+          <button
+            type="button"
+            class="header-menu-toggle"
+            aria-label="Меню"
+            aria-controls="header-menu"
+            aria-expanded="false"
+          >
+            <img src="assets/icons/apps.svg" width="20" height="20" alt="" />
+          </button>
+          <form class="header-catalog-search">
+            <img
+              src="assets/icons/magnifier.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+            <input
+              type="text"
+              placeholder="Найдите нужное"
+              aria-label="Поиск по каталогу"
+              class="header-catalog-search-input"
+            />
+            <button
+              type="submit"
+              class="header-catalog-search-btn"
+              aria-label="Найти"
+            >
+              <picture>
+                <source
+                  media="(max-width: 1023px)"
+                  srcset="assets/icons/magnifier.svg"
+                />
+                <img
+                  src="assets/icons/search-submit.svg"
+                  width="42"
+                  height="42"
+                  alt=""
+                />
+              </picture>
+            </button>
+          </form>
+        </div>
+
+        <nav
+          class="header-menu"
+          id="header-menu"
+          aria-label="Основная навигация"
+        >
+          <div class="header-menu-inner container">
+            <ul class="header-nav">
+              <li><a href="delivery.html">Доставка и оплата</a></li>
+              <li><a href="about.html" aria-current="page">О нас</a></li>
+              <li><a href="news.html">Новости</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+            <div class="header-menu-links">
+              <a href="account.html" class="header-account">
+                Личный кабинет
+                <img
+                  src="assets/icons/profile.svg"
+                  width="24"
+                  height="24"
+                  alt=""
+                />
+              </a>
+              <a href="catalog.html" class="header-menu-catalog">
+                Каталог
+                <img
+                  src="assets/icons/chevron-revert.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+              </a>
+            </div>
+          </div>
+        </nav>
+        <ul class="header-nav header-actions">
+          <li>
+            <a
+              href="favorites.html"
+              class="header-favorites"
+              aria-label="Избранное"
+            >
+              <picture>
+                <source
+                  media="(max-width: 1023px)"
+                  srcset="assets/icons/heart-empty.svg"
+                />
+                <img
+                  src="assets/icons/heart-full.svg"
+                  width="24"
+                  height="24"
+                  alt=""
+                />
+              </picture>
+              <span>Избранное</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="cart.html"
+              class="header-cart"
+              aria-label="Корзина, 0 товаров"
+            >
+              <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
+              <span class="header-cart-count" aria-hidden="true">0</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="account.html"
+              class="header-account"
+              aria-label="Личный кабинет"
+            >
+              <img
+                src="assets/icons/profile.svg"
+                width="24"
+                height="24"
+                alt=""
+              />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+    <main class="about-page">
+      <div class="container about-content">
+        <nav class="about-breadcrumbs" aria-label="Хлебные крошки">
+          <ol>
+            <li><a href="./">Главная</a></li>
+            <li aria-current="page">О нас</li>
+          </ol>
+        </nav>
+
+        <section class="about-hero" aria-labelledby="about-title">
+          <div class="about-hero-copy">
+            <h1 id="about-title">
+              Монеты <br class="about-mobile-break" /><span>с историей.</span><br />
+              Коллекции<br />
+              с характером.
+            </h1>
+            <p>
+              Помогаем найти ту самую монету — от первого интереса
+              до коллекции, которой хочется гордиться.
+            </p>
+            <a class="about-button about-catalog-link" href="catalog.html">Перейти в каталог</a>
+          </div>
+          <div class="about-hero-art" aria-hidden="true">
+            <img class="about-hero-gold" src="assets/images/nikolai.png" width="1920" height="1892" alt="" />
+            <img class="about-hero-silver" src="assets/images/nikolai1.png" width="550" height="550" alt="" />
+          </div>
+        </section>
+
+        <section class="about-story" aria-labelledby="about-story-title">
+          <h2 class="about-heading" id="about-story-title">Коллекция начинается<br /> с любопытства</h2>
+          <div class="about-story-copy">
+            <p>
+              Монеты Российской империи, СССР, современной России и мира.
+              Инвестиционное золото и серебро. В каталоге встречаются разные
+              эпохи и интересы.
+            </p>
+            <p>
+              Помогаем разобраться в сохранности, сравнить варианты и подобрать
+              экземпляр. Если нужной монеты нет в каталоге — расскажите, что вы ищете.
+            </p>
+          </div>
+        </section>
+
+        <section class="about-details" aria-labelledby="about-details-title">
+          <div class="about-details-copy">
+            <h2 class="about-panel-heading" id="about-details-title">Важны не только<br /> дата и номинал</h2>
+            <ul class="about-features">
+              <li>
+                <span class="about-feature-icon about-feature-icon--tinted" aria-hidden="true">
+                  <img src="assets/icons/coin.svg" width="24" height="24" alt="" />
+                </span>
+                <div>
+                  <h3>Эпоха и история</h3>
+                  <p>Российская империя, СССР, современная Россия и мир. У каждой эпохи — свой характер.</p>
+                </div>
+              </li>
+              <li>
+                <span class="about-feature-icon about-feature-icon--tinted" aria-hidden="true">
+                  <img src="assets/icons/authenticity.svg" width="24" height="24" alt="" />
+                </span>
+                <div>
+                  <h3>Металл и сохранность</h3>
+                  <p>Помогаем сравнить варианты и разобраться в состоянии, металле и пробе.</p>
+                </div>
+              </li>
+              <li>
+                <span class="about-feature-icon" aria-hidden="true">
+                  <img src="assets/icons/specimen-details.svg" width="24" height="24" alt="" />
+                </span>
+                <div>
+                  <h3>Детали экземпляра</h3>
+                  <p>Фотографии, особенности поверхности и комплект — всё, что важно до покупки.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <figure class="about-coin">
+            <img src="assets/images/nikolai1.png" width="550" height="550" alt="Серебряная монета 5 копеек 1841 года" loading="lazy" />
+            <figcaption>Каждый экземпляр — в деталях</figcaption>
+          </figure>
+        </section>
+
+        <section class="about-categories" aria-labelledby="about-categories-title">
+          <h2 class="about-heading" id="about-categories-title">От классики<br /> до новых открытий</h2>
+          <ul class="hero-categories">
+            <li>
+              <a class="hero-category" href="catalog.html?category=imperial">
+                <span class="hero-category-media"><img src="assets/images/imperial.png" width="140" height="140" alt="" loading="lazy" /></span>
+                <span>Империя</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-category" href="catalog.html?category=ussr">
+                <span class="hero-category-media"><img src="assets/images/ussr.png" width="140" height="140" alt="" loading="lazy" /></span>
+                <span>СССР</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-category" href="catalog.html?category=russia">
+                <span class="hero-category-media"><img src="assets/images/russia.png" width="140" height="140" alt="" loading="lazy" /></span>
+                <span>Россия</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-category" href="catalog.html?metal=gold">
+                <span class="hero-category-media"><img src="assets/images/goldbar.png" width="124" height="124" alt="" loading="lazy" /></span>
+                <span>Золото</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-category" href="catalog.html?metal=silver">
+                <span class="hero-category-media"><img src="assets/images/silverbar.png" width="118" height="118" alt="" loading="lazy" /></span>
+                <span>Серебро</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-category" href="catalog.html?category=world">
+                <span class="hero-category-media"><img src="assets/images/global.png" width="130" height="130" alt="" loading="lazy" /></span>
+                <span>Монеты мира</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="about-contact" aria-labelledby="about-contact-title">
+          <div>
+            <h2 class="about-panel-heading" id="about-contact-title">Ищете что-то особенное?</h2>
+            <p>Расскажите о своей коллекции — поможем с поиском.</p>
+          </div>
+          <button
+            class="about-button about-contact-button"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="callback-dialog"
+            disabled
+          >
+            Связаться с нами
+          </button>
+        </section>
+      </div>
+      <section class="benefits" aria-labelledby="benefits-title">
+        <div class="benefits-inner container">
+          <h2 class="benefits-title" id="benefits-title">
+            Почему нас выбирают
+          </h2>
+          <ul class="benefits-list">
+            <li class="benefits-item">
+              <span class="benefits-icon" aria-hidden="true">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6.66732 20C5.41398 20 4.25398 20.44 3.33398 21.1733C2.10732 22.1467 1.33398 23.6533 1.33398 25.3333C1.33398 28.28 3.72065 30.6667 6.66732 30.6667C8.01398 30.6667 9.24065 30.16 10.1873 29.3333C11.294 28.36 12.0007 26.9333 12.0007 25.3333C12.0007 22.3867 9.61399 20 6.66732 20ZM8.00065 25.6667C8.00065 26.0133 7.81398 26.3467 7.52065 26.52L5.85398 27.52C5.69398 27.6267 5.50732 27.6667 5.33398 27.6667C5.00065 27.6667 4.66732 27.4933 4.48065 27.1867C4.20065 26.7067 4.34732 26.0933 4.82732 25.8133L6.01398 25.1067V23.6667C6.00065 23.12 6.45398 22.6667 7.00065 22.6667C7.54732 22.6667 8.00065 23.12 8.00065 23.6667V25.6667Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M19.8007 5.26673V10.3334H17.8007V5.26673C17.8007 4.90673 17.4807 4.7334 17.2673 4.7334C17.2007 4.7334 17.134 4.74673 17.0673 4.7734L6.49398 8.76007C5.78732 9.02673 5.33398 9.6934 5.33398 10.4534V11.3467C4.12065 12.2534 3.33398 13.7067 3.33398 15.3467V10.4534C3.33398 8.86673 4.30732 7.4534 5.78732 6.8934L16.374 2.8934C16.6673 2.78673 16.974 2.7334 17.2673 2.7334C18.6007 2.7334 19.8007 3.8134 19.8007 5.26673Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M28.6663 19.3332V20.6665C28.6663 21.0265 28.3863 21.3198 28.0129 21.3332H26.0663C25.3596 21.3332 24.7196 20.8132 24.6663 20.1198C24.6263 19.7065 24.7863 19.3198 25.0529 19.0532C25.2929 18.7998 25.6263 18.6665 25.9863 18.6665H27.9996C28.3863 18.6798 28.6663 18.9732 28.6663 19.3332Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M25.974 17.2668H27.334C28.0673 17.2668 28.6673 16.6668 28.6673 15.9335V15.3468C28.6673 12.5868 26.414 10.3335 23.654 10.3335H8.34732C7.21398 10.3335 6.17398 10.7068 5.33398 11.3468C4.12065 12.2535 3.33398 13.7068 3.33398 15.3468V17.7202C3.33398 18.2268 3.86732 18.5468 4.34732 18.3868C5.09398 18.1335 5.88065 18.0002 6.66732 18.0002C10.7073 18.0002 14.0007 21.2935 14.0007 25.3335C14.0007 26.2935 13.7473 27.3468 13.3473 28.2802C13.134 28.7602 13.4673 29.3335 13.9873 29.3335H23.654C26.414 29.3335 28.6673 27.0802 28.6673 24.3202V24.0668C28.6673 23.3335 28.0673 22.7335 27.334 22.7335H26.174C24.894 22.7335 23.6673 21.9468 23.334 20.7068C23.0673 19.6935 23.3873 18.7068 24.054 18.0668C24.5473 17.5602 25.2273 17.2668 25.974 17.2668ZM18.6673 17.0002H12.0007C11.454 17.0002 11.0007 16.5468 11.0007 16.0002C11.0007 15.4535 11.454 15.0002 12.0007 15.0002H18.6673C19.214 15.0002 19.6673 15.4535 19.6673 16.0002C19.6673 16.5468 19.214 17.0002 18.6673 17.0002Z"
+                    fill="#FF6E1A"
+                  />
+                </svg>
+              </span>
+              <span class="benefits-label">Выкуп за 15 минут</span>
+            </li>
+            <li class="benefits-item">
+              <span class="benefits-icon" aria-hidden="true">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7.6538 21.3332C7.80046 20.6798 7.5338 19.7465 7.06713 19.2798L3.82713 16.0398C2.8138 15.0265 2.4138 13.9465 2.70713 13.0132C3.0138 12.0798 3.96046 11.4398 5.3738 11.1998L9.5338 10.5065C10.1338 10.3998 10.8671 9.8665 11.1471 9.31984L13.4405 4.71984C14.1071 3.39984 15.0138 2.6665 16.0005 2.6665C16.9871 2.6665 17.8938 3.39984 18.5605 4.71984L20.8538 9.31984C21.0271 9.6665 21.3871 9.99984 21.7738 10.2265L7.4138 24.5865C7.22713 24.7732 6.90713 24.5998 6.96046 24.3332L7.6538 21.3332Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M24.9324 19.28C24.4524 19.76 24.1858 20.68 24.3458 21.3334L25.2658 25.3467C25.6524 27.0134 25.4124 28.2667 24.5858 28.8667C24.2524 29.1067 23.8524 29.2267 23.3858 29.2267C22.7058 29.2267 21.9058 28.9734 21.0258 28.4534L17.1191 26.1334C16.5058 25.7734 15.4924 25.7734 14.8791 26.1334L10.9724 28.4534C9.49242 29.32 8.22575 29.4667 7.41242 28.8667C7.10575 28.64 6.87909 28.3334 6.73242 27.9334L22.9458 11.72C23.5591 11.1067 24.4258 10.8267 25.2658 10.9734L26.6124 11.2C28.0258 11.44 28.9724 12.08 29.2791 13.0134C29.5724 13.9467 29.1724 15.0267 28.1591 16.04L24.9324 19.28Z"
+                    fill="#FF6E1A"
+                  />
+                </svg>
+              </span>
+              <span class="benefits-label">12 лет на рынке</span>
+            </li>
+            <li class="benefits-item">
+              <span class="benefits-icon" aria-hidden="true">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M28.666 20.6665C29.0393 20.6665 29.3327 20.9598 29.3327 21.3332V22.6665C29.3327 24.8798 27.546 26.6665 25.3327 26.6665C25.3327 24.4665 23.5327 22.6665 21.3327 22.6665C19.1327 22.6665 17.3327 24.4665 17.3327 26.6665H14.666C14.666 24.4665 12.866 22.6665 10.666 22.6665C8.46602 22.6665 6.66602 24.4665 6.66602 26.6665C4.45268 26.6665 2.66602 24.8798 2.66602 22.6665V19.9998C2.66602 19.2665 3.26602 18.6665 3.99935 18.6665H16.666C18.506 18.6665 19.9993 17.1732 19.9993 15.3332V7.99984C19.9993 7.2665 20.5993 6.6665 21.3327 6.6665H22.4527C23.4127 6.6665 24.2927 7.1865 24.7727 8.01317L25.626 9.5065C25.746 9.71984 25.586 9.99984 25.3327 9.99984C23.4927 9.99984 21.9993 11.4932 21.9993 13.3332V17.3332C21.9993 19.1732 23.4927 20.6665 25.3327 20.6665H28.666Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M10.6667 29.3333C12.1394 29.3333 13.3333 28.1394 13.3333 26.6667C13.3333 25.1939 12.1394 24 10.6667 24C9.19391 24 8 25.1939 8 26.6667C8 28.1394 9.19391 29.3333 10.6667 29.3333Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M21.3327 29.3333C22.8054 29.3333 23.9993 28.1394 23.9993 26.6667C23.9993 25.1939 22.8054 24 21.3327 24C19.8599 24 18.666 25.1939 18.666 26.6667C18.666 28.1394 19.8599 29.3333 21.3327 29.3333Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M29.3333 16.7067V18.6667H25.3333C24.6 18.6667 24 18.0667 24 17.3333V13.3333C24 12.6 24.6 12 25.3333 12H27.0533L28.9867 15.3867C29.2133 15.7867 29.3333 16.24 29.3333 16.7067Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M17.4413 2.6665H7.58797C5.2013 2.6665 3.2013 4.37317 2.7613 6.63984H8.58797C9.09464 6.63984 9.49464 7.05317 9.49464 7.55984C9.49464 8.0665 9.09464 8.4665 8.58797 8.4665H2.66797V10.3065H6.13464C6.6413 10.3065 7.05464 10.7198 7.05464 11.2265C7.05464 11.7332 6.6413 12.1332 6.13464 12.1332H2.66797V13.9732H3.69464C4.2013 13.9732 4.61464 14.3865 4.61464 14.8932C4.61464 15.3998 4.2013 15.7998 3.69464 15.7998H2.66797V16.1065C2.66797 16.8398 3.26797 17.4398 4.0013 17.4398H16.2013C17.5613 17.4398 18.668 16.3332 18.668 14.9732V3.89317C18.668 3.21317 18.1213 2.6665 17.4413 2.6665Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M2.76065 6.63965H2.56065H1.25398C0.747318 6.63965 0.333984 7.05298 0.333984 7.55965C0.333984 8.06632 0.747318 8.46631 1.25398 8.46631H2.46732H2.66732V7.58632C2.66732 7.26632 2.70732 6.94632 2.76065 6.63965Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M2.46732 10.3066H1.25398C0.747318 10.3066 0.333984 10.72 0.333984 11.2266C0.333984 11.7333 0.747318 12.1333 1.25398 12.1333H2.46732H2.66732V10.3066H2.46732Z"
+                    fill="#FF6E1A"
+                  />
+                  <path
+                    d="M2.46732 13.9731H1.25398C0.747318 13.9731 0.333984 14.3865 0.333984 14.8931C0.333984 15.3998 0.747318 15.7998 1.25398 15.7998H2.46732H2.66732V13.9731H2.46732Z"
+                    fill="#FF6E1A"
+                  />
+                </svg>
+              </span>
+              <span class="benefits-label">Доставка по РФ</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="footer-logo" href="./">
+              <img src="assets/icons/logo.svg" alt="монеты.рус" />
+            </a>
+            <p class="footer-tagline">Монеты для вашей коллекции</p>
+            <a class="footer-catalog-link footer-desktop" href="catalog.html">
+              <span>Каталог</span>
+              <img
+                src="assets/icons/chevron-revert.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+            </a>
+          </div>
+
+          <address class="footer-contacts">
+            <a class="footer-phone" href="tel:+79808882199"
+              >+7 (980) 888 21 99</a
+            >
+            <a class="footer-email" href="mailto:info@monety.rus"
+              >info@monety.rus</a
+            >
+            <ul class="footer-social">
+              <li>
+                <a class="footer-social-link" aria-disabled="true">
+                  <span>Telegram</span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M17.258 3.04525C17.258 3.04525 18.8769 2.414 18.742 3.94704C18.697 4.5783 18.2923 6.78767 17.9775 9.17742L16.8983 16.2565C16.8983 16.2565 16.8084 17.2935 15.9989 17.4739C15.1895 17.6542 13.9753 16.8426 13.7505 16.6623C13.5706 16.527 10.3778 14.498 9.25358 13.506C8.93879 13.2355 8.57904 12.6944 9.29854 12.0631L14.0203 7.55421C14.5599 7.01313 15.0995 5.75063 12.8511 7.28367L6.55546 11.5672C6.55546 11.5672 5.83596 12.018 4.48692 11.6123L1.56393 10.7105C1.56393 10.7105 0.484671 10.0341 2.3284 9.35775C6.82529 7.23854 12.3565 5.07425 17.258 3.04525Z"
+                      fill="#FF6E1A"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="footer-social-link" aria-disabled="true">
+                  <span>WhatsApp</span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M18.3172 9.50854C18.0339 4.6752 13.6422 0.950212 8.5839 1.78355C5.10056 2.35855 2.3089 5.18353 1.76724 8.66686C1.45057 10.6835 1.86725 12.5919 2.77559 14.1669L2.03391 16.9252C1.86724 17.5502 2.44223 18.1169 3.05889 17.9419L5.77557 17.1919C7.0089 17.9169 8.45057 18.3335 9.99223 18.3335C14.6922 18.3335 18.5922 14.1919 18.3172 9.50854ZM14.0672 13.1002C13.9922 13.2502 13.9006 13.3919 13.7839 13.5252C13.5756 13.7502 13.3505 13.9169 13.1005 14.0169C12.8505 14.1252 12.5756 14.1752 12.2839 14.1752C11.8589 14.1752 11.4006 14.0752 10.9256 13.8669C10.4422 13.6585 9.96725 13.3835 9.49225 13.0419C9.00892 12.6919 8.55891 12.3002 8.12557 11.8752C7.69224 11.4419 7.30889 10.9835 6.95889 10.5085C6.61722 10.0335 6.34224 9.55853 6.14224 9.08353C5.94224 8.60853 5.84225 8.15021 5.84225 7.71687C5.84225 7.43354 5.89224 7.15854 5.99224 6.90854C6.09224 6.65021 6.25059 6.41688 6.47559 6.20854C6.74226 5.94188 7.0339 5.81688 7.34224 5.81688C7.4589 5.81688 7.57555 5.84187 7.68388 5.89187C7.79222 5.94187 7.89224 6.01687 7.96724 6.12521L8.93388 7.49186C9.00888 7.60019 9.06723 7.69186 9.10056 7.78353C9.14223 7.8752 9.1589 7.95853 9.1589 8.04186C9.1589 8.14186 9.12558 8.24188 9.06724 8.34188C9.00891 8.44187 8.93389 8.54186 8.83389 8.64186L8.51722 8.97519C8.46722 9.02519 8.45059 9.0752 8.45059 9.14187C8.45059 9.1752 8.45888 9.20853 8.46722 9.24186C8.48388 9.2752 8.49225 9.3002 8.50058 9.3252C8.57558 9.46687 8.70889 9.64186 8.89223 9.85852C9.08389 10.0752 9.28393 10.3002 9.50059 10.5169C9.72559 10.7419 9.94225 10.9419 10.1672 11.1335C10.3839 11.3169 10.5672 11.4419 10.7089 11.5169C10.7339 11.5252 10.7589 11.5419 10.7839 11.5502C10.8172 11.5669 10.8506 11.5669 10.8922 11.5669C10.9672 11.5669 11.0173 11.5419 11.0673 11.4919L11.3839 11.1752C11.4922 11.0669 11.5923 10.9919 11.6839 10.9419C11.7839 10.8835 11.8756 10.8502 11.9839 10.8502C12.0672 10.8502 12.1506 10.8669 12.2422 10.9085C12.3339 10.9502 12.4339 11.0002 12.5339 11.0752L13.9172 12.0585C14.0256 12.1335 14.1006 12.2252 14.1506 12.3252C14.1922 12.4335 14.2172 12.5335 14.2172 12.6502C14.1672 12.7919 14.1339 12.9502 14.0672 13.1002Z"
+                      fill="#FF6E1A"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+            <button
+              class="footer-callback"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="callback-dialog"
+              disabled
+            >
+              <span>Обратный звонок</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 10h13m-5-5 5 5-5 5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </address>
+
+          <nav class="footer-nav" aria-label="Навигация в подвале">
+            <div class="footer-nav-group footer-nav-catalog">
+              <h2 class="footer-nav-title">Каталог</h2>
+              <ul class="footer-nav-list">
+                <li><a href="catalog.html">Империя</a></li>
+                <li><a href="catalog.html">СССР</a></li>
+                <li><a href="catalog.html">Россия</a></li>
+                <li><a href="catalog.html">Золото</a></li>
+                <li><a href="catalog.html">Серебро</a></li>
+                <li><a href="catalog.html">Монеты мира</a></li>
+              </ul>
+            </div>
+            <div class="footer-nav-group footer-nav-customers">
+              <h2 class="footer-nav-title">Покупателям</h2>
+              <ul class="footer-nav-list">
+                <li><a href="delivery.html">Доставка и оплата</a></li>
+                <li><a href="warranty.html">Гарантия</a></li>
+                <li class="footer-desktop">
+                  <a href="buyback.html">Выкуп монет</a>
+                </li>
+                <li class="footer-mobile">
+                  <a href="account.html">Личный кабинет</a>
+                </li>
+                <li><a href="favorites.html">Избранное</a></li>
+              </ul>
+            </div>
+            <div class="footer-nav-group footer-nav-company">
+              <h2 class="footer-nav-title">Компания</h2>
+              <ul class="footer-nav-list">
+                <li><a href="about.html" aria-current="page">О нас</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-location footer-mobile">Москва</p>
+          <p class="footer-copyright">© 2026 монеты.рус</p>
+          <ul class="footer-legal">
+            <li><a href="privacy.html">Политика конфиденциальности</a></li>
+            <li>
+              <a href="personal-data.html">Обработка персональных данных</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <dialog
+      class="callback-dialog form-dialog"
+      id="callback-dialog"
+      aria-labelledby="callback-title"
+      aria-describedby="callback-description"
+    >
+      <div class="form-dialog-header">
+        <h2 id="callback-title">Обратный звонок</h2>
+        <button class="callback-close dialog-close" type="button" aria-label="Закрыть форму" autofocus>
+          <img src="assets/icons/sell-coin-close.svg" width="24" height="24" alt="" />
+        </button>
+      </div>
+      <p class="form-dialog-description" id="callback-description">Мы перезвоним вам в ближайшее время</p>
+
+      <form class="callback-form" method="post">
+        <div class="callback-fields">
+          <label>
+            Имя *
+            <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required />
+          </label>
+          <label>
+            Телефон *
+            <input
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+              placeholder="+7 (___) ___-__-__"
+              pattern="\+?(?:[0-9][ \(\)\-]*){10,15}"
+              title="Введите номер телефона из 10–15 цифр"
+              required
+            />
+          </label>
+        </div>
+        <div class="callback-consent">
+          <input type="checkbox" id="callback-consent" name="consent" required />
+          <label for="callback-consent">
+            Даю согласие на <a href="personal-data.html">обработку персональных данных</a>
+            и принимаю <a href="privacy.html">Политику конфиденциальности</a>.
+          </label>
+        </div>
+        <button class="callback-submit" type="submit" disabled>Отправить</button>
+        <p class="callback-status" role="status"></p>
+      </form>
+    </dialog>
+  </body>
+</html>

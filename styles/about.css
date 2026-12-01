@@ -1,0 +1,409 @@
+.about-page {
+  background: white;
+  color: #0a0a0a;
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+
+.about-content {
+  --container-max-width: 1376px;
+  --about-section-gap: 56px;
+  --about-panel-inset: clamp(32px, 3.49cqw, 48px);
+  --about-copy-color: #5c666b;
+  container-type: inline-size;
+  padding-block: 24px 64px;
+}
+
+.about-content > section + section {
+  margin-top: var(--about-section-gap);
+}
+
+.about-content :is(a, button):focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+.about-breadcrumbs {
+  margin-bottom: var(--about-section-gap);
+  color: var(--about-copy-color);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.about-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-breadcrumbs li + li::before {
+  margin-inline-end: 8px;
+  content: "/";
+}
+
+.about-breadcrumbs a {
+  color: inherit;
+}
+
+.about-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.about-hero,
+.about-details,
+.about-contact {
+  border-radius: 48px;
+}
+
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(440px, 42.45cqw, 584px);
+  overflow: hidden;
+  padding: var(--about-panel-inset);
+  background: var(--color-lightgrey);
+}
+
+.about-hero-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  width: 50%;
+}
+
+.about-hero h1 {
+  font-size: clamp(40px, 4.07cqw, 56px);
+  font-weight: 600;
+  line-height: 1.035;
+  letter-spacing: -0.035em;
+}
+
+.about-hero h1 span {
+  white-space: nowrap;
+}
+
+.about-mobile-break {
+  display: none;
+}
+
+.about-hero p,
+.about-story p,
+.about-contact p {
+  color: var(--about-copy-color);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.about-hero p {
+  max-width: 576px;
+}
+
+.about-button {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-orange);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.about-button:hover {
+  filter: brightness(0.94);
+}
+
+.about-catalog-link {
+  justify-self: start;
+  width: min(100%, 224px);
+}
+
+.about-hero-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-hero-art img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  clip-path: ellipse(49.5% 49.5% at center);
+}
+
+.about-hero-gold {
+  top: 13.5%;
+  left: 62%;
+  width: 43.6%;
+  rotate: 8deg;
+}
+
+.about-hero-silver {
+  top: 46.5%;
+  left: 53.6%;
+  width: 27.1%;
+  rotate: -8deg;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 592fr) minmax(0, 704fr);
+  gap: min(5.81cqw, 80px);
+}
+
+.about-heading,
+.about-panel-heading {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.about-heading {
+  font-size: clamp(32px, 2.91cqw, 40px);
+  line-height: 1.15;
+}
+
+.about-panel-heading {
+  font-size: clamp(30px, 2.62cqw, 36px);
+  line-height: 1.17;
+}
+
+.about-story-copy {
+  display: grid;
+  gap: 16px;
+}
+
+.about-details {
+  display: grid;
+  grid-template-columns: minmax(0, 528fr) minmax(0, 704fr);
+  grid-template-areas: "coin details";
+  align-items: center;
+  gap: var(--about-panel-inset);
+  padding: var(--about-panel-inset);
+  background: #1e1e1e;
+  color: white;
+}
+
+.about-details-copy {
+  grid-area: details;
+}
+
+.about-features {
+  margin-top: 16px;
+}
+
+.about-features li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.about-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--color-accent-light);
+}
+
+.about-feature-icon--tinted img {
+  filter: brightness(0) saturate(100%) invert(50%) sepia(24%) saturate(902%)
+    hue-rotate(134deg) brightness(94%) contrast(86%);
+}
+
+.about-features h3 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.about-features p {
+  color: #d3d8da;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.about-coin {
+  display: grid;
+  grid-area: coin;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.about-coin img {
+  display: block;
+  width: min(100%, 370px);
+  height: auto;
+  clip-path: circle(49.5%);
+}
+
+.about-coin figcaption {
+  color: #d3d8da;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.about-categories .hero-categories {
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.about-categories .hero-category {
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: clamp(144px, 13.95cqw, 192px);
+  padding: 8px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.about-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px var(--about-panel-inset);
+  background: var(--color-accent-light);
+}
+
+.about-contact p {
+  margin-top: 12px;
+}
+
+.about-contact-button {
+  flex: 0 0 min(260px, 30%);
+}
+
+.about-page .benefits {
+  padding-block: 32px 64px;
+}
+
+@media (max-width: 1023px) {
+  .about-content {
+    --about-section-gap: 32px;
+    --about-panel-inset: 24px;
+    padding-block: 20px 32px;
+  }
+
+  .about-breadcrumbs {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .about-hero,
+  .about-details,
+  .about-contact {
+    border-radius: 32px;
+  }
+
+  .about-hero {
+    display: block;
+    min-height: 0;
+    padding: 32px var(--about-panel-inset) 0;
+  }
+
+  .about-hero-copy {
+    width: 100%;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(30px, 10.5cqw, 36px);
+    line-height: 1.0833;
+  }
+
+  .about-hero p,
+  .about-contact p {
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .about-catalog-link {
+    width: 100%;
+  }
+
+  .about-hero-art {
+    position: relative;
+    inset: auto;
+    height: min(75.16cqw, 360px);
+    margin: 24px calc(-1 * var(--about-panel-inset)) 0;
+  }
+
+  .about-hero-gold {
+    top: -5px;
+    left: max(25.5%, calc(100% - 360px));
+    width: min(103.58%, 440px);
+  }
+
+  .about-hero-silver {
+    top: 34%;
+    left: max(-7.87%, calc(100% - 510px));
+    width: min(64.15%, 305px);
+  }
+
+  .about-story,
+  .about-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .about-story p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .about-heading,
+  .about-panel-heading {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .about-details {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "details" "coin";
+    gap: 24px;
+    padding: 32px var(--about-panel-inset);
+  }
+
+  .about-coin img {
+    width: min(100%, 260px);
+  }
+
+  .about-categories .hero-categories {
+    gap: 8px;
+  }
+
+  .about-categories .hero-category {
+    min-height: 142px;
+  }
+
+  .about-contact {
+    padding: 32px var(--about-panel-inset);
+  }
+
+  .about-page .benefits {
+    padding-block: 0 32px;
+    background: white;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-mobile-break {
+    display: initial;
+  }
+}

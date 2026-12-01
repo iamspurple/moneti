@@ -1,11 +1,17 @@
 const callbackDialog = document.querySelector("#callback-dialog");
-const callbackTrigger = document.querySelector(".footer-callback");
+const callbackTriggers = document.querySelectorAll('button[aria-controls="callback-dialog"]');
 
-if (callbackDialog && callbackTrigger) {
+if (callbackDialog && callbackTriggers.length) {
   const callbackForm = callbackDialog.querySelector(".callback-form");
   const callbackStatus = callbackDialog.querySelector(".callback-status");
 
-  callbackTrigger.addEventListener("click", () => callbackDialog.showModal());
+  callbackTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      trigger.focus({ preventScroll: true });
+      callbackDialog.showModal();
+    });
+    trigger.disabled = false;
+  });
   callbackDialog.querySelector(".callback-close").addEventListener("click", () => callbackDialog.close());
 
   callbackDialog.addEventListener("click", (event) => {
@@ -27,5 +33,4 @@ if (callbackDialog && callbackTrigger) {
   });
 
   callbackForm.querySelector(".callback-submit").disabled = false;
-  callbackTrigger.disabled = false;
 }
