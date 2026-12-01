@@ -1,14 +1,9 @@
-const sellCoinForm = document.querySelector(".sell-coin-form");
+const sellCoinDialog = document.querySelector("#sell-coin-dialog");
 
-if (sellCoinForm) {
-  const banner = sellCoinForm.closest(".sell-coin");
-  const disclosure = banner.querySelector(".sell-coin-disclosure");
-  const summary = disclosure.querySelector("summary");
-  const trigger = banner.querySelector(".sell-coin-mobile-trigger");
-  const assessmentLinks = document.querySelectorAll('a[href="#sell-coin"]');
-  const dialog = banner.querySelector(".sell-coin-dialog");
-  const close = dialog.querySelector(".sell-coin-dialog-close");
-  const mobile = window.matchMedia("(max-width: 1023px)");
+if (sellCoinDialog) {
+  const sellCoinForm = sellCoinDialog.querySelector(".sell-coin-form");
+  const triggers = document.querySelectorAll('button[aria-controls="sell-coin-dialog"]');
+  const close = sellCoinDialog.querySelector(".sell-coin-dialog-close");
   const input = sellCoinForm.elements.photos;
   const files = sellCoinForm.querySelector(".sell-coin-files");
   const count = files.querySelector(".sell-coin-file-count");
@@ -19,23 +14,6 @@ if (sellCoinForm) {
   const plural = new Intl.PluralRules("ru");
   const fileForms = { one: "файл", few: "файла", many: "файлов" };
   let previews = [];
-
-  function syncLayout() {
-    summary.inert = mobile.matches;
-    if (mobile.matches) {
-      disclosure.open = false;
-      dialog.append(sellCoinForm);
-      return;
-    }
-
-    const wasOpen = dialog.open;
-    if (wasOpen) dialog.close();
-    disclosure.append(sellCoinForm);
-    if (wasOpen) {
-      disclosure.open = true;
-      summary.focus({ preventScroll: true });
-    }
-  }
 
   function showFiles() {
     previews.forEach((url) => URL.revokeObjectURL(url));
@@ -77,37 +55,22 @@ if (sellCoinForm) {
 
   function openDialog(event) {
     event.currentTarget.focus({ preventScroll: true });
-    dialog.showModal();
+    sellCoinDialog.showModal();
   }
 
-  trigger.addEventListener("click", openDialog);
-  assessmentLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-
-      if (mobile.matches) {
-        openDialog(event);
-        return;
-      }
-
-      disclosure.open = true;
-      sellCoinForm.focus({ preventScroll: true });
-      sellCoinForm.scrollIntoView({ block: "start" });
-    });
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", openDialog);
+    trigger.disabled = false;
   });
-  close.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target !== dialog) return;
+  close.addEventListener("click", () => sellCoinDialog.close());
+  sellCoinDialog.addEventListener("click", (event) => {
+    if (event.target !== sellCoinDialog) return;
 
-    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    const { left, right, top, bottom } = sellCoinDialog.getBoundingClientRect();
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-      dialog.close();
+      sellCoinDialog.close();
     }
   });
 
-  mobile.addEventListener("change", syncLayout);
-  syncLayout();
-  trigger.disabled = false;
   submit.disabled = false;
 }

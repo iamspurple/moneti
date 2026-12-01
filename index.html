@@ -250,9 +250,15 @@
               <a href="catalog.html" class="slider-item-link">Смотреть</a>
             </li>
           </ul>
-          <a class="hero-cta" href="#sell-coin">
-            <h2 class="hero-cta-title">Быстрая продажа вашей монеты</h2>
-            <p class="hero-cta-desc">Оценим за 15 минут</p>
+          <button
+            class="hero-cta"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="sell-coin-dialog"
+            disabled
+          >
+            <span class="hero-cta-title">Быстрая продажа вашей монеты</span>
+            <span class="hero-cta-desc">Оценим за 15 минут</span>
             <span class="hero-cta-btn">
               <picture>
                 <source
@@ -267,7 +273,7 @@
                 />
               </picture>
             </span>
-          </a>
+          </button>
         </div>
         <ul class="hero-categories">
           <li>
@@ -1003,24 +1009,32 @@
             </li>
           </ul>
           <div class="sell-coin" id="sell-coin">
-            <details class="sell-coin-disclosure">
-              <summary class="sell-coin-banner">
-                <span class="sell-coin-title"
-                  >Продайте монету<br />за 15 минут</span
-                >
-                <span class="sell-coin-subtitle">Оценка по фото</span>
-                <img
-                  class="sell-coin-image"
-                  src="assets/images/banner1.png"
-                  width="1254"
-                  height="1254"
-                  alt=""
-                  loading="lazy"
-                />
+            <div class="sell-coin-banner">
+              <span class="sell-coin-title"
+                >Продайте монету<br />за 15 минут</span
+              >
+              <span class="sell-coin-subtitle">Оценка по фото</span>
+              <img
+                class="sell-coin-image"
+                src="assets/images/banner1.png"
+                width="1254"
+                height="1254"
+                alt=""
+                loading="lazy"
+              />
+              <button
+                class="sell-coin-trigger"
+                type="button"
+                aria-label="Оценить монету"
+                aria-haspopup="dialog"
+                aria-controls="sell-coin-dialog"
+                disabled
+              >
+                <span class="sell-coin-trigger-label">Оценить монету</span>
                 <span class="sell-coin-chevron" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path
-                      d="m4 7 6 6 6-6"
+                      d="m7 4 6 6-6 6"
                       stroke="currentColor"
                       stroke-width="1.5"
                       stroke-linecap="round"
@@ -1028,12 +1042,40 @@
                     />
                   </svg>
                 </span>
-              </summary>
+              </button>
+            </div>
+            <dialog
+              class="sell-coin-dialog form-dialog"
+              id="sell-coin-dialog"
+              aria-labelledby="sell-coin-dialog-title"
+              aria-describedby="sell-coin-dialog-description"
+            >
+              <div class="form-dialog-header">
+                <h3 id="sell-coin-dialog-title">Оценить монету</h3>
+                <button
+                  class="sell-coin-dialog-close dialog-close"
+                  type="button"
+                  aria-label="Закрыть форму"
+                  autofocus
+                >
+                  <img
+                    src="assets/icons/sell-coin-close.svg"
+                    width="24"
+                    height="24"
+                    alt=""
+                  />
+                </button>
+              </div>
+              <p
+                class="form-dialog-description"
+                id="sell-coin-dialog-description"
+              >
+                Прикрепите фото и оставьте контакты — обсудим вашу монету.
+              </p>
               <form
                 class="sell-coin-form"
                 method="post"
                 aria-label="Оценка монеты по фото"
-                tabindex="-1"
               >
                 <div class="sell-coin-photos">
                   <h3>Фото монеты</h3>
@@ -1121,44 +1163,6 @@
                   <p class="sell-coin-status" role="status"></p>
                 </div>
               </form>
-            </details>
-            <button
-              class="sell-coin-mobile-trigger"
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="sell-coin-dialog"
-              disabled
-            >
-              Оценить монету
-            </button>
-            <dialog
-              class="sell-coin-dialog form-dialog"
-              id="sell-coin-dialog"
-              aria-labelledby="sell-coin-dialog-title"
-              aria-describedby="sell-coin-dialog-description"
-            >
-              <div class="form-dialog-header">
-                <h3 id="sell-coin-dialog-title">Оценить монету</h3>
-                <button
-                  class="sell-coin-dialog-close dialog-close"
-                  type="button"
-                  aria-label="Закрыть форму"
-                  autofocus
-                >
-                  <img
-                    src="assets/icons/sell-coin-close.svg"
-                    width="24"
-                    height="24"
-                    alt=""
-                  />
-                </button>
-              </div>
-              <p
-                class="form-dialog-description"
-                id="sell-coin-dialog-description"
-              >
-                Прикрепите фото и оставьте контакты — обсудим вашу монету.
-              </p>
             </dialog>
           </div>
           <ul class="catalog-list">
@@ -1902,11 +1906,15 @@
                     свою? Пришлите фото и описание — обсудим детали.
                   </p>
                 </div>
-                <a
+                <button
                   class="auction-submit"
-                  href="#sell-coin"
-                  >Выставить свой лот</a
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="sell-coin-dialog"
+                  disabled
                 >
+                  Выставить свой лот
+                </button>
               </div>
             </details>
           </section>
