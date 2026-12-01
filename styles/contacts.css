@@ -150,6 +150,10 @@
   font-size: 18px;
 }
 
+.contacts-message {
+  scroll-margin-top: 156px;
+}
+
 .contacts-message h2 {
   margin-bottom: 20px;
   font-size: 28px;
