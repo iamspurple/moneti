@@ -42,16 +42,6 @@ if (catalogResults) {
     });
   }
 
-  function updateFilterUrl() {
-    const url = new URL(location.href);
-    url.searchParams.delete("category");
-    url.searchParams.delete("metal");
-    for (const input of [...categoryInputs, ...metalInputs]) {
-      if (input.checked) url.searchParams.append(input.name, input.value);
-    }
-    if (url.href !== location.href) history.replaceState(null, "", url);
-  }
-
   sort.addEventListener("change", () => {
     const compare = {
       "price-asc": (a, b) => a.dataset.price - b.dataset.price,
@@ -116,7 +106,6 @@ if (catalogResults) {
       yearToField.value = yearTo.value;
     }
 
-    if (input.name === "category" || input.name === "metal") updateFilterUrl();
     updateFilterControls();
   });
 
@@ -135,10 +124,7 @@ if (catalogResults) {
   yearToField.addEventListener("change", () => updateYearField(yearToField));
 
   form.addEventListener("reset", () => {
-    setTimeout(() => {
-      updateFilterUrl();
-      updateFilterControls();
-    }, 0);
+    setTimeout(updateFilterControls, 0);
   });
 
   updateFilterControls();

@@ -438,6 +438,10 @@ img {
   color: var(--color-accent);
 }
 
+.catalog-card-favorite[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
 .catalog-card-gallery-controls:not([hidden]) {
   position: absolute;
   inset: 50% 15px auto;

@@ -14,34 +14,12 @@
   const quantityUp = purchase.querySelector('[data-quantity-step="1"]');
   const tabs = [...page.querySelectorAll(".product-tabs [role=tab]")];
   const favorites = [...page.querySelectorAll("[data-favorite]")];
-  const cart = document.querySelector(".header-cart");
-  const cartCount = cart.querySelector(".header-cart-count");
   const status = page.querySelector(".product-status");
   const currency = new Intl.NumberFormat("ru-RU");
-  const plurals = new Intl.PluralRules("ru-RU");
-  const storageKey = "moneti-product-state";
   const quantityLimit = 99;
   let photoIndex = 0;
   let quantity = 1;
   let statusTimer;
-  let state = { cart: {}, favorites: [] };
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && typeof saved.cart === "object" && saved.cart && Array.isArray(saved.favorites)) {
-      state = saved;
-    }
-  } catch {
-    // The page still works with in-memory state if storage is unavailable.
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
-    } catch {
-      // The current page retains the user's selection.
-    }
-  }
 
   function showStatus(message) {
     clearTimeout(statusTimer);
@@ -121,7 +99,7 @@
     });
   });
 
-  function syncFavorites() {
+  function syncFavorites(state) {
     favorites.forEach((button) => {
       const selected = state.favorites.includes(button.dataset.favorite);
       button.setAttribute("aria-pressed", String(selected));
@@ -134,26 +112,14 @@
   favorites.forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.dataset.favorite;
-      const selected = state.favorites.includes(id);
-      state.favorites = selected ? state.favorites.filter((key) => key !== id) : [...state.favorites, id];
-      saveState();
-      syncFavorites();
-      showStatus(selected ? "Монета удалена из избранного" : "Монета добавлена в избранное");
+      const state = storefrontState.toggleFavorite(id);
+      syncFavorites(state);
+      showStatus(state.favorites.includes(id) ? "Монета добавлена в избранное" : "Монета удалена из избранного");
     });
   });
 
-  function syncCart() {
-    const count = Object.values(state.cart).reduce((sum, amount) => sum + amount, 0);
-    const forms = { one: "товар", few: "товара", many: "товаров" };
-    cartCount.textContent = count;
-    cartCount.toggleAttribute("data-has-items", count > 0);
-    cart.setAttribute("aria-label", `Корзина, ${count} ${forms[plurals.select(count)]}`);
-  }
-
   function addToCart(id, amount) {
-    state.cart[id] = (state.cart[id] ?? 0) + amount;
-    saveState();
-    syncCart();
+    storefrontState.syncHeaderCart(storefrontState.addToCart(id, amount));
     showStatus(`Добавлено в корзину · ${amount} шт.`);
   }
 
@@ -165,13 +131,11 @@
     button.addEventListener("click", () => addToCart(button.dataset.cart, 1));
   });
 
-  window.addEventListener("storage", (event) => {
-    if (event.key !== storageKey && event.key !== null) return;
-    state = event.newValue ? JSON.parse(event.newValue) : { cart: {}, favorites: [] };
-    syncFavorites();
-    syncCart();
-  });
+  function renderState(state) {
+    syncFavorites(state);
+    storefrontState.syncHeaderCart(state);
+  }
 
-  syncFavorites();
-  syncCart();
+  renderState(storefrontState.read());
+  storefrontState.onChange(renderState);
 }
