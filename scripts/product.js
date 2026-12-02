@@ -13,21 +13,10 @@
   const quantityDown = purchase.querySelector('[data-quantity-step="-1"]');
   const quantityUp = purchase.querySelector('[data-quantity-step="1"]');
   const tabs = [...page.querySelectorAll(".product-tabs [role=tab]")];
-  const favorites = [...page.querySelectorAll("[data-favorite]")];
-  const status = page.querySelector(".product-status");
   const currency = new Intl.NumberFormat("ru-RU");
   const quantityLimit = 99;
   let photoIndex = 0;
   let quantity = 1;
-  let statusTimer;
-
-  function showStatus(message) {
-    clearTimeout(statusTimer);
-    status.textContent = message;
-    statusTimer = setTimeout(() => {
-      status.textContent = "";
-    }, 3500);
-  }
 
   function selectPhoto(index) {
     photoIndex = (index + thumbs.length) % thumbs.length;
@@ -98,44 +87,4 @@
       tabs[nextIndex].focus();
     });
   });
-
-  function syncFavorites(state) {
-    favorites.forEach((button) => {
-      const selected = state.favorites.includes(button.dataset.favorite);
-      button.setAttribute("aria-pressed", String(selected));
-      button.querySelector("img").src = selected
-        ? "assets/icons/heart-full.svg"
-        : "assets/icons/heart-empty.svg";
-    });
-  }
-
-  favorites.forEach((button) => {
-    button.addEventListener("click", () => {
-      const id = button.dataset.favorite;
-      const state = storefrontState.toggleFavorite(id);
-      syncFavorites(state);
-      showStatus(state.favorites.includes(id) ? "Монета добавлена в избранное" : "Монета удалена из избранного");
-    });
-  });
-
-  function addToCart(id, amount) {
-    storefrontState.syncHeaderCart(storefrontState.addToCart(id, amount));
-    showStatus(`Добавлено в корзину · ${amount} шт.`);
-  }
-
-  purchase.querySelector(".product-add").addEventListener("click", () => {
-    addToCart(`georgiy-gold-${offers.querySelector("input:checked").value}`, quantity);
-  });
-
-  page.querySelectorAll("[data-cart]").forEach((button) => {
-    button.addEventListener("click", () => addToCart(button.dataset.cart, 1));
-  });
-
-  function renderState(state) {
-    syncFavorites(state);
-    storefrontState.syncHeaderCart(state);
-  }
-
-  renderState(storefrontState.read());
-  storefrontState.onChange(renderState);
 }

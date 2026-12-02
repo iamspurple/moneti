@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="styles/product.css" />
     <script src="scripts/mobile-menu.js" defer></script>
     <script src="scripts/horizontal-swipe.js" defer></script>
-    <script src="scripts/storefront-state.js" defer></script>
     <script src="scripts/product.js" defer></script>
     <script src="scripts/sell-coin.js" defer></script>
     <script src="scripts/callback.js" defer></script>
@@ -148,10 +147,10 @@
             <a
               href="cart.html"
               class="header-cart"
-              aria-label="Корзина, 0 товаров"
+              aria-label="Корзина, 2 товара"
             >
               <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
-              <span class="header-cart-count" aria-hidden="true">0</span>
+              <span class="header-cart-count" aria-hidden="true" data-has-items>2</span>
             </a>
           </li>
           <li>
@@ -868,7 +867,6 @@
               </li>
             </ul>
           </section>
-          <p class="product-status" role="status"></p>
         </div>
       </div>
       <section class="benefits" aria-labelledby="benefits-title">

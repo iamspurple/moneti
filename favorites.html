@@ -7,10 +7,10 @@
     <title>Избранное — монеты.рус</title>
     <link rel="stylesheet" href="styles/main.css" />
     <link rel="stylesheet" href="styles/common-sections.css" />
+    <link rel="stylesheet" href="styles/storefront.css" />
     <link rel="stylesheet" href="styles/favorites.css" />
     <script src="scripts/mobile-menu.js" defer></script>
     <script src="scripts/callback.js" defer></script>
-    <script src="scripts/storefront-state.js" defer></script>
     <script src="scripts/favorites.js" defer></script>
   </head>
   <body>
@@ -146,10 +146,10 @@
             <a
               href="cart.html"
               class="header-cart"
-              aria-label="Корзина, 0 товаров"
+              aria-label="Корзина, 2 товара"
             >
               <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
-              <span class="header-cart-count" aria-hidden="true">0</span>
+              <span class="header-cart-count" aria-hidden="true" data-has-items>2</span>
             </a>
           </li>
           <li>
@@ -169,31 +169,32 @@
         </ul>
       </div>
     </header>
-    <main class="favorites-page">
-      <header class="favorites-intro favorites-container container">
-        <nav class="favorites-breadcrumbs" aria-label="Хлебные крошки">
+    <main class="storefront-page favorites-page">
+      <header class="storefront-intro storefront-container container">
+        <nav class="storefront-breadcrumbs" aria-label="Хлебные крошки">
           <ol>
             <li><a href="./">Главная</a></li>
-            <li aria-current="page" data-favorites-breadcrumb>Избранное / пусто</li>
+            <li aria-current="page">Избранное</li>
           </ol>
         </nav>
-        <h1 data-favorites-title>Сохраните то, что понравилось</h1>
-        <p data-favorites-description aria-live="polite" hidden></p>
+        <h1 data-favorites-title>Избранное</h1>
+        <h1 data-favorites-empty-title hidden>Сохраните то, что понравилось</h1>
+        <p data-favorites-description aria-live="polite">4 монеты, к которым хочется вернуться.</p>
       </header>
 
-      <div class="favorites-body">
-        <section class="favorites-empty favorites-container container" aria-label="Пустое избранное">
-          <div class="favorites-empty-card">
-            <div class="favorites-empty-art" aria-hidden="true">
+      <div class="storefront-body">
+        <section class="storefront-empty favorites-empty storefront-container container" aria-label="Пустое избранное" hidden>
+          <div class="storefront-empty-card">
+            <div class="storefront-empty-media favorites-empty-art" aria-hidden="true">
               <img src="assets/images/safety.png" width="1254" height="1254" alt="" />
               <span><img src="assets/icons/heart-empty.svg" width="24" height="24" alt="" /></span>
             </div>
             <p>Нажмите на сердечко у монеты, чтобы добавить её в избранное</p>
-            <a class="favorites-button favorites-catalog-link" href="catalog.html">Перейти в каталог</a>
+            <a class="storefront-button storefront-catalog-link" href="catalog.html">Перейти в каталог</a>
           </div>
         </section>
 
-        <section class="favorites-filled favorites-container container" aria-labelledby="favorites-list-title" hidden>
+        <section class="favorites-filled storefront-container container" aria-labelledby="favorites-list-title">
           <div class="favorites-toolbar">
             <h2 id="favorites-list-title">Ваша подборка</h2>
             <div class="favorites-controls">
@@ -211,55 +212,172 @@
             </div>
           </div>
 
-          <ul class="catalog-list favorites-list"></ul>
+          <ul class="catalog-list favorites-list">
+            <li class="catalog-item">
+              <article class="catalog-card">
+                <div class="catalog-card-media">
+                  <span class="catalog-card-badge">Новинка</span>
+                  <button class="catalog-card-favorite" type="button" aria-pressed="true" aria-label="Убрать из избранного — Гатчина" data-remove-favorite>
+                    <img src="assets/icons/heart-full.svg" width="24" height="24" alt="" />
+                  </button>
+                  <a class="catalog-card-gallery" href="catalog.html" aria-label="10 рублей · Гатчина">
+                    <img class="catalog-card-image" src="assets/images/gatchina.png" width="917" height="917" alt="" loading="lazy" />
+                  </a>
+                </div>
+                <div class="catalog-card-content">
+                  <div class="catalog-card-tags">
+                    <span class="catalog-card-grade favorites-desktop">Россия</span>
+                    <span class="catalog-card-grade favorites-mobile">UNC</span>
+                    <span class="catalog-card-metal favorites-desktop">10 ₽</span>
+                  </div>
+                  <p class="favorites-card-kind favorites-desktop">Монета</p>
+                  <h3 class="catalog-card-title">
+                    <a href="catalog.html">
+                      <span class="favorites-desktop">10 рублей · Гатчина</span>
+                      <span class="favorites-mobile">Гатчина</span>
+                    </a>
+                  </h3>
+                  <p class="catalog-card-meta">
+                    <span class="favorites-desktop">Россия · Города воинской славы</span>
+                    <span class="favorites-mobile">10 рублей · 2016</span>
+                  </p>
+                  <div class="catalog-card-footer">
+                    <p class="catalog-card-price">2&nbsp;500&nbsp;₽</p>
+                    <button class="catalog-card-cart" type="button" aria-label="Добавить в корзину — Гатчина">
+                      <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li class="catalog-item">
+              <article class="catalog-card">
+                <div class="catalog-card-media">
+                  <span class="catalog-card-badge favorites-badge--sale">Распродажа</span>
+                  <button class="catalog-card-favorite" type="button" aria-pressed="true" aria-label="Убрать из избранного — Николай I" data-remove-favorite>
+                    <img src="assets/icons/heart-full.svg" width="24" height="24" alt="" />
+                  </button>
+                  <a class="catalog-card-gallery" href="catalog.html" aria-label="5 рублей 1841 · СПБ">
+                    <img class="catalog-card-image" src="assets/images/nikolai1.png" width="550" height="550" alt="" loading="lazy" />
+                  </a>
+                </div>
+                <div class="catalog-card-content">
+                  <div class="catalog-card-tags">
+                    <span class="catalog-card-grade favorites-desktop">Серебро</span>
+                    <span class="catalog-card-grade favorites-mobile">XF</span>
+                    <span class="catalog-card-metal favorites-mobile">Серебро</span>
+                  </div>
+                  <p class="favorites-card-kind favorites-desktop">Монета</p>
+                  <h3 class="catalog-card-title">
+                    <a href="catalog.html">
+                      <span class="favorites-desktop">5 рублей 1841 · СПБ</span>
+                      <span class="favorites-mobile">Николай I</span>
+                    </a>
+                  </h3>
+                  <p class="catalog-card-meta">
+                    <span class="favorites-desktop">Российская империя · Серебро</span>
+                    <span class="favorites-mobile">5 рублей · 1841</span>
+                  </p>
+                  <div class="catalog-card-footer">
+                    <p class="catalog-card-price">67&nbsp;000&nbsp;₽</p>
+                    <button class="catalog-card-cart" type="button" aria-label="Добавить в корзину — Николай I">
+                      <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li class="catalog-item">
+              <article class="catalog-card">
+                <div class="catalog-card-media">
+                  <span class="catalog-card-badge favorites-badge--certificate"><img src="assets/icons/certificate.svg" width="16" height="16" alt="" /> Сертификат</span>
+                  <button class="catalog-card-favorite" type="button" aria-pressed="true" aria-label="Убрать из избранного — Николай II" data-remove-favorite>
+                    <img src="assets/icons/heart-full.svg" width="24" height="24" alt="" />
+                  </button>
+                  <a class="catalog-card-gallery" href="catalog.html" aria-label="Николай II · Золотая монета">
+                    <img class="catalog-card-image" src="assets/images/nikolai.png" width="1920" height="1892" alt="" loading="lazy" />
+                  </a>
+                </div>
+                <div class="catalog-card-content">
+                  <div class="catalog-card-tags">
+                    <span class="catalog-card-grade favorites-desktop">Золото</span>
+                    <span class="catalog-card-grade favorites-mobile">XF 45</span>
+                    <span class="catalog-card-metal favorites-desktop">Империя</span>
+                    <span class="catalog-card-metal favorites-mobile">Золото</span>
+                  </div>
+                  <p class="favorites-card-kind favorites-desktop">Монета</p>
+                  <h3 class="catalog-card-title">
+                    <a href="catalog.html">
+                      <span class="favorites-desktop">Николай II · Золотая монета</span>
+                      <span class="favorites-mobile">Николай II</span>
+                    </a>
+                  </h3>
+                  <p class="catalog-card-meta">
+                    <span class="favorites-desktop">Российская империя · Золото</span>
+                    <span class="favorites-mobile">10 рублей · 1899</span>
+                  </p>
+                  <div class="catalog-card-footer">
+                    <p class="catalog-card-price">74&nbsp;500&nbsp;₽</p>
+                    <button class="catalog-card-cart" type="button" aria-label="Добавить в корзину — Николай II">
+                      <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li class="catalog-item">
+              <article class="catalog-card">
+                <div class="catalog-card-media">
+                  <span class="catalog-card-badge">Новинка</span>
+                  <button class="catalog-card-favorite" type="button" aria-pressed="true" aria-label="Убрать из избранного — Гатчина" data-remove-favorite>
+                    <img src="assets/icons/heart-full.svg" width="24" height="24" alt="" />
+                  </button>
+                  <a class="catalog-card-gallery" href="catalog.html" aria-label="10 рублей · Гатчина">
+                    <img class="catalog-card-image" src="assets/images/gatchina.png" width="917" height="917" alt="" loading="lazy" />
+                  </a>
+                </div>
+                <div class="catalog-card-content">
+                  <div class="catalog-card-tags">
+                    <span class="catalog-card-grade favorites-desktop">Россия</span>
+                    <span class="catalog-card-grade favorites-mobile">UNC</span>
+                    <span class="catalog-card-metal favorites-desktop">10 ₽</span>
+                  </div>
+                  <p class="favorites-card-kind favorites-desktop">Монета</p>
+                  <h3 class="catalog-card-title">
+                    <a href="catalog.html">
+                      <span class="favorites-desktop">10 рублей · Гатчина</span>
+                      <span class="favorites-mobile">Гатчина</span>
+                    </a>
+                  </h3>
+                  <p class="catalog-card-meta">
+                    <span class="favorites-desktop">Россия · Города воинской славы</span>
+                    <span class="favorites-mobile">10 рублей · 2016</span>
+                  </p>
+                  <div class="catalog-card-footer">
+                    <p class="catalog-card-price">2&nbsp;500&nbsp;₽</p>
+                    <button class="catalog-card-cart" type="button" aria-label="Добавить в корзину — Гатчина">
+                      <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
 
           <aside class="favorites-account">
             <span class="favorites-account-icon">
               <img src="assets/icons/profile.svg" width="24" height="24" alt="" />
             </span>
             <p>Войдите в аккаунт, чтобы ваша подборка была под рукой на любом устройстве.</p>
-            <a class="favorites-button favorites-login-link" href="account.html">Войти</a>
+            <a class="storefront-button favorites-login-link" href="account.html">Войти</a>
           </aside>
         </section>
-        <p class="favorites-status" role="status"></p>
+        <p class="storefront-status favorites-status" role="status"></p>
       </div>
 
-      <template id="favorite-card-template">
-        <li class="catalog-item">
-          <article class="catalog-card">
-            <div class="catalog-card-media">
-              <span class="catalog-card-badge"></span>
-              <button class="catalog-card-favorite" type="button" aria-pressed="true" data-remove-favorite>
-                <img src="assets/icons/heart-full.svg" width="24" height="24" alt="" />
-              </button>
-              <a class="catalog-card-gallery">
-                <img class="catalog-card-image" alt="" loading="lazy" />
-              </a>
-            </div>
-            <div class="catalog-card-content">
-              <div class="catalog-card-tags">
-                <span class="catalog-card-grade favorites-desktop"></span>
-                <span class="catalog-card-grade favorites-mobile"></span>
-                <span class="catalog-card-metal favorites-desktop"></span>
-                <span class="catalog-card-metal favorites-mobile"></span>
-              </div>
-              <p class="favorites-card-kind favorites-desktop">Монета</p>
-              <h3 class="catalog-card-title">
-                <a><span class="favorites-desktop"></span><span class="favorites-mobile"></span></a>
-              </h3>
-              <p class="catalog-card-meta">
-                <span class="favorites-desktop"></span><span class="favorites-mobile"></span>
-              </p>
-              <div class="catalog-card-footer">
-                <p class="catalog-card-price"></p>
-                <button class="catalog-card-cart" type="button" data-add-favorite-to-cart>
-                  <img src="assets/icons/cart.svg" width="24" height="24" alt="" />
-                </button>
-              </div>
-            </div>
-          </article>
-        </li>
-      </template>
     </main>
     <footer class="footer">
       <div class="footer-inner container">
