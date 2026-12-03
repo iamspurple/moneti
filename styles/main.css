@@ -351,11 +351,6 @@ img {
   height: 100%;
 }
 
-.catalog-card:has(:focus-visible) {
-  --card-border: var(--color-accent);
-  z-index: 1;
-}
-
 .catalog-card-media {
   position: relative;
   z-index: 1;
@@ -560,44 +555,37 @@ img {
   font-size: 18px;
 }
 
-.catalog-card:has(:focus-visible) .catalog-card-gallery-controls,
-.catalog-card:has(:focus-visible) .catalog-card-cart {
+.catalog-card-gallery-controls:has(button:focus-visible),
+.catalog-card .catalog-card-cart:focus-visible {
   opacity: 1;
 }
 
-.catalog-card:has(:focus-visible) .catalog-card-gallery-controls button,
-.catalog-card:has(:focus-visible) .catalog-card-cart {
-  pointer-events: auto;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .catalog-card:hover {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .catalog-card:is(:hover, :has(:focus-visible)) {
     --card-border: var(--color-accent);
     z-index: 1;
   }
 
-  .catalog-card:hover .catalog-card-gallery-controls,
-  .catalog-card:hover .catalog-card-cart {
+  .catalog-card:is(:hover, :has(:focus-visible)) .catalog-card-gallery-controls,
+  .catalog-card:is(:hover, :has(:focus-visible)) .catalog-card-cart {
     opacity: 1;
   }
 
-  .catalog-card:hover .catalog-card-gallery-controls button,
-  .catalog-card:hover .catalog-card-cart {
+  .catalog-card:is(:hover, :has(:focus-visible)) .catalog-card-gallery-controls button,
+  .catalog-card:is(:hover, :has(:focus-visible)) .catalog-card-cart {
     pointer-events: auto;
   }
 
-  @media (min-width: 1024px) {
-    .catalog-card:has(.catalog-card-description):is(:hover, :has(:focus-visible))
-      .catalog-card-content {
-      position: absolute;
-      inset: 0 0 auto;
-      min-height: 100%;
-    }
+  .catalog-card:has(.catalog-card-description):is(:hover, :has(:focus-visible))
+    .catalog-card-content {
+    position: absolute;
+    inset: 0 0 auto;
+    min-height: 100%;
+  }
 
-    .catalog-card:is(:hover, :has(:focus-visible)) .catalog-card-description {
-      display: block;
-      margin-bottom: 6px;
-    }
+  .catalog-card:is(:hover, :has(:focus-visible)) .catalog-card-description {
+    display: block;
+    margin-bottom: 6px;
   }
 }
 
