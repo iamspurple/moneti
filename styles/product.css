@@ -668,10 +668,6 @@
 }
 
 @media (max-width: 1023px) {
-  .header-cart-count[data-has-items] {
-    display: grid;
-  }
-
   .product-breadcrumbs {
     padding-block: 10px 8px;
     font-size: 12px;

@@ -1,6 +1,7 @@
 .storefront-page {
   --storefront-copy: #5c666b;
   --storefront-teal: #28595d;
+  --storefront-sticky-top: 160px;
   background: white;
   color: #0a0a0a;
   font: 16px/1.5 Inter, system-ui, sans-serif;
@@ -129,13 +130,13 @@
 @media (min-width: 1024px) {
   .storefront-sticky-summary {
     position: sticky;
-    inset-block-start: 160px;
+    inset-block-start: var(--storefront-sticky-top);
   }
 }
 
 @media (width > 1340px) {
-  .storefront-sticky-summary {
-    inset-block-start: 120px;
+  .storefront-page {
+    --storefront-sticky-top: 120px;
   }
 }
 

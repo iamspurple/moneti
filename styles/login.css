@@ -288,20 +288,3 @@
     line-height: 23px;
   }
 }
-
-@media (max-width: 639px) {
-  .login-menu-toggle {
-    display: flex;
-    flex-basis: 108px;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border-radius: 22px;
-    color: white;
-    font: 600 13px/18px Inter, system-ui, sans-serif;
-  }
-
-  .login-menu-toggle::after {
-    order: -1;
-  }
-}

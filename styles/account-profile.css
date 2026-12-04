@@ -1,0 +1,157 @@
+.account-personal-form,
+.account-personal-city {
+  display: grid;
+  gap: 24px;
+}
+
+.account-personal-form {
+  padding: 32px;
+}
+
+.account-personal-form h2 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.account-personal-fields,
+.account-personal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.account-personal-field {
+  display: grid;
+  gap: 8px;
+  color: var(--storefront-copy);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.account-personal-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 15px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-lightgrey);
+  color: inherit;
+  font: 400 16px/23px Inter, system-ui, sans-serif;
+}
+
+.account-personal-field input::placeholder {
+  color: var(--storefront-copy);
+  opacity: 1;
+}
+
+.account-personal-field input:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.account-personal-city {
+  padding-top: 24px;
+  border-top: 1px solid var(--account-line);
+}
+
+.account-personal-hint,
+.account-personal-status {
+  color: var(--storefront-copy);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.account-personal-status:empty {
+  position: absolute;
+}
+
+.account-personal-save {
+  width: min(100%, 320px);
+  border: 0;
+  background: var(--color-orange);
+  font: inherit;
+  font-weight: 600;
+}
+
+.account-personal-security {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--color-accent-light);
+  color: var(--account-teal);
+  font-size: 18px;
+}
+
+.account-personal-security-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: white;
+}
+
+@media (max-width: 639px) {
+  .account-personal-form,
+  .account-personal-city,
+  .account-personal-actions {
+    gap: 20px;
+  }
+
+  .account-personal-form {
+    padding: 24px 16px;
+  }
+
+  .account-personal-form h2 {
+    font-size: 22px;
+    line-height: 31px;
+  }
+
+  .account-personal-fields,
+  .account-personal-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-personal-fields {
+    gap: 16px;
+  }
+
+  .account-personal-field {
+    font-weight: 500;
+  }
+
+  .account-personal-field input {
+    min-height: 48px;
+    padding-block: 10px;
+    border-color: #e0e8eb;
+  }
+
+  .account-personal-city {
+    padding-top: 20px;
+  }
+
+  .account-personal-save {
+    width: 100%;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .account-personal-security {
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 24px 16px;
+    background: rgb(22 188 188 / 14%);
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .account-personal-security-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
