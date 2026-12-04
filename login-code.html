@@ -12,6 +12,7 @@
     <script src="scripts/mobile-menu.js" defer></script>
     <script src="scripts/phone-mask.js" defer></script>
     <script src="scripts/callback.js" defer></script>
+    <script src="scripts/login-code.js" defer></script>
   </head>
   <body>
     <div class="header-top">
@@ -175,25 +176,25 @@
           <p class="login-intro-title">Ваша коллекция —<br />в одном месте</p>
           <p class="login-intro-copy">Сохраняйте находки, следите за заказами<br />и возвращайтесь к истории покупок.</p>
         </div>
-        <section class="login-card" aria-labelledby="login-heading">
+        <form class="login-card login-code-form" action="account.html" aria-labelledby="login-heading">
           <h1 id="login-heading">Введите код</h1>
           <p class="login-help" id="login-destination">Отправили код на номер +7 (•••) •••-45-67</p>
           <div class="login-code" role="group" aria-label="Одноразовый код" aria-describedby="login-destination">
-            <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 1" />
-            <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 2" />
-            <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 3" />
-            <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 4" />
-            <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 5" />
-            <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 6" />
+            <input type="text" inputmode="numeric" maxlength="1" required autofocus aria-label="Цифра 1" />
+            <input type="text" inputmode="numeric" maxlength="1" required aria-label="Цифра 2" />
+            <input type="text" inputmode="numeric" maxlength="1" required aria-label="Цифра 3" />
+            <input type="text" inputmode="numeric" maxlength="1" required aria-label="Цифра 4" />
+            <input type="text" inputmode="numeric" maxlength="1" required aria-label="Цифра 5" />
+            <input type="text" inputmode="numeric" maxlength="1" required aria-label="Цифра 6" />
           </div>
           <a class="login-link login-back" href="login.html">
             <img src="assets/icons/arrow.svg" width="20" height="20" alt="" />
             Изменить телефон
           </a>
-          <button class="storefront-button login-primary" type="button" disabled>Подтвердить код</button>
+          <button class="storefront-button login-primary" type="submit" disabled>Подтвердить код</button>
           <p class="login-note">Отправить повторно через 00:45</p>
           <p class="login-note">Не сообщайте код другим людям.</p>
-        </section>
+        </form>
       </div>
     </main>
     <footer class="footer">
