@@ -241,9 +241,14 @@ img {
   font-weight: 600;
 }
 
-.header :focus-visible {
+.header :focus-visible,
+.header-catalog-search:has(.header-catalog-search-input:focus) {
   outline: 2px solid var(--color-accent-text);
   outline-offset: 2px;
+}
+
+.header .header-catalog-search-input:focus {
+  outline: none;
 }
 
 @media (width > 1023px) {
