@@ -527,6 +527,12 @@
   }
 }
 
+@media (640px <= width <= 1023px) {
+  .delivery-step-art {
+    margin-inline: 0;
+  }
+}
+
 @media (max-width: 480px) {
   .delivery-mobile-break {
     display: initial;

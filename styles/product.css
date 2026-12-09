@@ -962,3 +962,14 @@
     padding-bottom: 28px;
   }
 }
+
+@media (640px <= width <= 1023px) {
+  .product-purchase {
+    grid-template-columns: max-content 1fr;
+    column-gap: 50px;
+  }
+
+  .product-quantity {
+    justify-self: start;
+  }
+}

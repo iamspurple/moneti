@@ -675,7 +675,8 @@
   }
 
   .catalog-filter,
-  .catalog-filter-more {
+  .catalog-filter-more,
+  .catalog-filter-reset {
     min-height: 48px;
     padding-inline: 12px;
   }
@@ -745,9 +746,7 @@
   }
 
   .catalog-filter-reset {
-    justify-self: center;
-    min-height: 36px;
-    padding: 0 12px;
+    justify-self: stretch;
   }
 
   .catalog-finds {
