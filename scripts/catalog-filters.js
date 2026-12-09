@@ -5,6 +5,7 @@ if (catalogResults) {
   const list = catalogResults.querySelector(".catalog-list");
   const cards = [...list.children];
   const sort = catalogResults.querySelector(".catalog-sort");
+  const showMore = catalogResults.querySelector(".catalog-show-more");
   const more = form.querySelector(".catalog-filter-more");
   const extra = form.querySelector(".catalog-filter-extra");
   const filters = [...form.querySelectorAll(".catalog-filter")].map((button) => ({
@@ -52,6 +53,16 @@ if (catalogResults) {
     if (compare) ordered.sort(compare);
     list.append(...ordered);
   });
+
+  if (showMore) {
+    catalogResults.classList.add("catalog-results--collapsed");
+    showMore.hidden = false;
+    showMore.addEventListener("click", () => {
+      catalogResults.classList.remove("catalog-results--collapsed");
+      showMore.hidden = true;
+      catalogResults.querySelector(".catalog-gold-link").focus({ preventScroll: true });
+    });
+  }
 
   more.addEventListener("click", () => {
     extra.hidden = !extra.hidden;

@@ -140,13 +140,13 @@
   min-width: 172px;
   min-height: 52px;
   padding: 8px 40px 8px 16px;
-  appearance: none;
   border: 0;
   border-radius: 16px;
   background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%235c666b' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 8px center / 16px no-repeat;
   color: var(--news-black);
   cursor: pointer;
   font: inherit;
+  line-height: normal;
 }
 
 .news-grid {

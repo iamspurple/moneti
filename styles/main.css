@@ -37,6 +37,62 @@ img {
   --color-gray: #f1f4f6;
 }
 
+.native-select {
+  appearance: none;
+  border-radius: 0;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .native-select,
+  .native-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .native-select {
+    align-items: center;
+  }
+
+  .native-select::picker-icon {
+    display: none;
+  }
+
+  .native-select::picker(select) {
+    margin-block: 4px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: white;
+    color: #0a0a0a;
+    box-shadow: 0 8px 18px rgb(0 0 0 / 12%);
+  }
+
+  .native-select option {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .native-select option::checkmark {
+    content: none;
+  }
+
+  .native-select option:enabled:hover {
+    background: var(--color-lightgrey);
+  }
+
+  .native-select option:checked {
+    background: var(--color-accent-light);
+    color: #096666;
+  }
+
+  .native-select option:focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: -2px;
+  }
+}
+
 .container {
   --container-default-gutter: 16px;
   --container-gutter: var(--container-default-gutter);

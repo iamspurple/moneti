@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Каталог монет — монеты.рус</title>
-    <link rel="stylesheet" href="styles/main.css?v=catalog-card-2" />
+    <link rel="stylesheet" href="styles/main.css?v=native-select" />
     <link rel="stylesheet" href="styles/common-sections.css" />
     <link rel="stylesheet" href="styles/catalog.css" />
     <script src="scripts/mobile-menu.js" defer></script>
@@ -295,7 +295,7 @@
         <div class="catalog-results-inner container">
           <div class="catalog-results-header">
             <h2 id="catalog-results-title">Все монеты</h2>
-            <select class="catalog-sort" aria-label="Сортировка товаров">
+            <select class="catalog-sort native-select" aria-label="Сортировка товаров">
               <option value="popular">Сначала популярные</option>
               <option value="price-asc">Сначала дешевле</option>
               <option value="price-desc">Сначала дороже</option>
@@ -452,7 +452,7 @@
               >
                 <label class="catalog-filter-mint">
                   <span>Монетный двор</span>
-                  <select name="mint">
+                  <select class="native-select" name="mint">
                     <option value="">Любой</option>
                     <option value="spmd">Санкт-Петербургский</option>
                     <option value="mmd">Московский</option>
@@ -2842,7 +2842,11 @@
               </article>
             </li>
           </ul>
-          <section class="catalog-gold" aria-labelledby="catalog-gold-title">
+          <section
+            class="catalog-gold"
+            id="catalog-gold"
+            aria-labelledby="catalog-gold-title"
+          >
             <a class="catalog-gold-link" href="catalog.html">
               <div class="catalog-gold-copy">
                 <h2 id="catalog-gold-title">Золотые червонцы</h2>
@@ -2867,7 +2871,7 @@
               <span class="catalog-gold-arrow" aria-hidden="true"></span>
             </a>
           </section>
-          <ul class="catalog-list">
+          <ul class="catalog-list" id="catalog-more-items">
             <li
               class="catalog-item"
               id="catalog-nikolai-i"
@@ -3554,6 +3558,14 @@
               </article>
             </li>
           </ul>
+          <button
+            class="catalog-show-more mobile-pill"
+            type="button"
+            aria-controls="catalog-gold catalog-more-items"
+            hidden
+          >
+            Показать ещё
+          </button>
         </div>
       </section>
       <section class="benefits" aria-labelledby="benefits-title">
