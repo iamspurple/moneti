@@ -11,6 +11,7 @@
     <script src="scripts/mobile-menu.js" defer></script>
     <script src="scripts/phone-mask.js" defer></script>
     <script src="scripts/callback.js" defer></script>
+    <script src="scripts/benefits.js" defer></script>
   </head>
   <body>
     <div class="header-top">
@@ -313,7 +314,25 @@
           <h2 class="benefits-title" id="benefits-title">
             Почему нас выбирают
           </h2>
-          <ul class="benefits-list">
+          <button
+            class="benefits-toggle"
+            type="button"
+            aria-label="Развернуть преимущества"
+            aria-expanded="false"
+            aria-controls="benefits-list"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="m3 6 5 5 5-5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <ul class="benefits-list" id="benefits-list">
             <li class="benefits-item">
               <span class="benefits-icon" aria-hidden="true">
                 <svg
@@ -341,7 +360,12 @@
                   />
                 </svg>
               </span>
-              <span class="benefits-label">Выкуп за 15 минут</span>
+              <div class="benefits-copy">
+                <span class="benefits-label">Выкуп за 15 минут</span>
+                <div class="benefits-description">
+                  <p>Пришлите фото монеты. Оценим её и обсудим условия выкупа.</p>
+                </div>
+              </div>
             </li>
             <li class="benefits-item">
               <span class="benefits-icon" aria-hidden="true">
@@ -362,7 +386,12 @@
                   />
                 </svg>
               </span>
-              <span class="benefits-label">12 лет на рынке</span>
+              <div class="benefits-copy">
+                <span class="benefits-label">12 лет на рынке</span>
+                <div class="benefits-description">
+                  <p>Поможем выбрать монеты, разобраться в сохранности и уточнить детали экземпляра.</p>
+                </div>
+              </div>
             </li>
             <li class="benefits-item">
               <span class="benefits-icon" aria-hidden="true">
@@ -407,7 +436,12 @@
                   />
                 </svg>
               </span>
-              <span class="benefits-label">Доставка по РФ</span>
+              <div class="benefits-copy">
+                <span class="benefits-label">Доставка по РФ</span>
+                <div class="benefits-description">
+                  <p>Отправляем заказы по России. Срок и стоимость уточним для вашего города.</p>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
