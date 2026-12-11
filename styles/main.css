@@ -35,6 +35,54 @@ img {
   --color-accent-20: #16bcbc33;
   --color-accent-text: #0d9595;
   --color-gray: #f1f4f6;
+  --dropdown-radius: 12px;
+  --dropdown-inset: 20px;
+  --dropdown-row-height: 60px;
+  --dropdown-shadow: 0 8px 18px rgb(0 0 0 / 12%);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --dropdown-inset: 12px;
+    --dropdown-row-height: 48px;
+  }
+}
+
+input[type="checkbox"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  appearance: none;
+  border: 1px solid var(--checkbox-border, #879398);
+  border-radius: 6px;
+  background-color: var(--checkbox-background, white);
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+  border-color: transparent;
+  background: var(--color-accent) url("../assets/icons/checkbox-check.svg")
+    center / 14px no-repeat;
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+  }
+
+  input[type="checkbox"]:checked {
+    background: none;
+  }
 }
 
 .native-select {
@@ -57,21 +105,24 @@ img {
   }
 
   .native-select::picker(select) {
-    margin-block: 4px;
-    padding: 8px 12px;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: block-end span-inline-start;
+    max-block-size: 100%;
+    margin-block: 0;
+    padding-block-end: 4px;
+    overflow-y: auto;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--dropdown-radius);
     background: white;
     color: #0a0a0a;
-    box-shadow: 0 8px 18px rgb(0 0 0 / 12%);
+    box-shadow: var(--dropdown-shadow);
   }
 
   .native-select option {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 8px;
-    border-radius: 8px;
+    min-height: var(--dropdown-row-height);
+    padding: 8px var(--dropdown-inset);
   }
 
   .native-select option::checkmark {
@@ -973,8 +1024,7 @@ img {
     position: absolute;
     inset: 100% 0 auto;
     display: block;
-    height: 494px;
-    max-height: calc(100dvh - 154px);
+    height: var(--header-menu-height);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: white;
@@ -986,6 +1036,7 @@ img {
     gap: 32px;
     min-height: 100%;
     padding-block: 24px;
+    padding-block-end: max(24px, env(safe-area-inset-bottom));
   }
 
   .header-menu .header-nav {

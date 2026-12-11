@@ -119,29 +119,7 @@
 }
 
 .login-consent input {
-  appearance: none;
-  display: grid;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border: 1px solid #dce5e8;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.login-consent input:checked {
-  border-color: var(--login-link-color);
-  background: var(--login-link-color);
-}
-
-.login-consent input:checked::before {
-  width: 10px;
-  height: 6px;
-  border: solid white;
-  border-width: 0 0 2px 2px;
-  content: "";
-  rotate: -45deg;
+  --checkbox-border: #dce5e8;
 }
 
 .login-consent a {
@@ -271,7 +249,7 @@
   }
 
   .login-consent input {
-    border-color: var(--login-link-color);
+    --checkbox-border: var(--login-link-color);
   }
 
   .login-consent a {

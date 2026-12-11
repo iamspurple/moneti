@@ -79,10 +79,6 @@
 .cart-select {
   grid-area: select;
   justify-self: center;
-  width: 20px;
-  height: 20px;
-  accent-color: var(--color-accent-text);
-  cursor: pointer;
 }
 
 .cart-item-photo {

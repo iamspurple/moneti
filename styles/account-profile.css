@@ -37,7 +37,10 @@
   border-radius: 12px;
   background: var(--color-lightgrey);
   color: inherit;
-  font: 400 16px/23px Inter, system-ui, sans-serif;
+  font:
+    400 16px/23px Inter,
+    system-ui,
+    sans-serif;
 }
 
 .account-personal-field input::placeholder {
@@ -77,7 +80,7 @@
 .account-personal-security {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
   gap: 24px;
   padding: 28px;
   border-radius: 24px;

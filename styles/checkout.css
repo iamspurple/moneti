@@ -241,28 +241,7 @@
 }
 
 .checkout-consent input {
-  display: grid;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  appearance: none;
-  place-items: center;
-  border: 1.5px solid var(--checkout-teal);
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.checkout-consent input:checked {
-  background: var(--checkout-teal);
-}
-
-.checkout-consent input:checked::before {
-  width: 10px;
-  height: 6px;
-  border: solid white;
-  border-width: 0 0 2px 2px;
-  content: "";
-  rotate: -45deg;
+  --checkbox-border: var(--checkout-teal);
 }
 
 .checkout-consent a {

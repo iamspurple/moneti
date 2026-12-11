@@ -216,19 +216,7 @@
 }
 
 .contacts-consents input {
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  appearance: none;
-  border: 1px solid #dce5e8;
-  border-radius: 5px;
-  background: white;
-  cursor: pointer;
-}
-
-.contacts-consents input:checked {
-  appearance: auto;
-  accent-color: var(--color-accent-text);
+  --checkbox-border: #dce5e8;
 }
 
 .contacts-consents a {
@@ -416,7 +404,7 @@
   }
 
   .contacts-consents input {
-    border-color: var(--contacts-teal);
+    --checkbox-border: var(--contacts-teal);
   }
 
   .contacts-submit {
