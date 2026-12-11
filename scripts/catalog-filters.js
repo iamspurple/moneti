@@ -6,6 +6,7 @@ if (catalogResults) {
   const cards = [...list.children];
   const sort = catalogResults.querySelector(".catalog-sort");
   const showMore = catalogResults.querySelector(".catalog-show-more");
+  const moreItems = catalogResults.querySelector("#catalog-more-items");
   const more = form.querySelector(".catalog-filter-more");
   const extra = form.querySelector(".catalog-filter-extra");
   const filters = [...form.querySelectorAll(".catalog-filter")].map((button) => ({
@@ -54,13 +55,24 @@ if (catalogResults) {
     list.append(...ordered);
   });
 
-  if (showMore) {
-    catalogResults.classList.add("catalog-results--collapsed");
+  if (showMore && moreItems?.children.length) {
+    const pageSize = 5;
+    // The static catalog reuses its demo cards for the next page.
+    const remainingCards = [...moreItems.children].map((card) => {
+      const nextCard = card.cloneNode(true);
+      nextCard.removeAttribute("id");
+      nextCard.hidden = true;
+      return nextCard;
+    });
+
+    moreItems.append(...remainingCards);
     showMore.hidden = false;
+
     showMore.addEventListener("click", () => {
-      catalogResults.classList.remove("catalog-results--collapsed");
-      showMore.hidden = true;
-      catalogResults.querySelector(".catalog-gold-link").focus({ preventScroll: true });
+      const nextCards = remainingCards.splice(0, pageSize);
+      nextCards.forEach((card) => { card.hidden = false; });
+      showMore.hidden = remainingCards.length === 0;
+      nextCards[0]?.querySelector(".catalog-card-title a")?.focus();
     });
   }
 

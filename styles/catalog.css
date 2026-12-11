@@ -76,11 +76,6 @@
   display: flex;
 }
 
-.catalog-results--collapsed .catalog-gold,
-.catalog-results--collapsed #catalog-more-items {
-  display: none;
-}
-
 .catalog-results-header {
   display: flex;
   flex-wrap: wrap;
