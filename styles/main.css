@@ -28,6 +28,7 @@ img {
 
 :root {
   --color-orange: #ff6e1a;
+  --color-orange-hover: #e65b0c;
   --color-accent: #16bcbc;
   --color-lightgrey: #f1f4f6;
   --color-accent-light: #e5f7f7;
@@ -184,6 +185,103 @@ input[type="checkbox"]:disabled {
 .cookie-notice-dismiss:focus-visible {
   outline: 2px solid var(--color-accent-text);
   outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(a[href], button, summary):not(:disabled, [aria-disabled="true"]):hover {
+    filter: brightness(0.94);
+  }
+
+  .hero-category:hover {
+    background-color: var(--color-accent-light);
+    filter: none;
+  }
+
+  :is(.catalog-card-slide, .catalog-card-gallery):hover {
+    filter: none;
+  }
+
+  .header-menu .header-nav a:hover {
+    color: var(--color-accent-text);
+    text-decoration: none;
+    filter: none;
+  }
+
+  .header-actions .header-favorites:hover {
+    background-color: var(--color-accent-20);
+    filter: none;
+  }
+
+  .header-account:hover {
+    background-color: rgb(255 110 26 / 20%);
+    filter: none;
+  }
+
+  :where(
+    a[href]:not([class]),
+    .header-top-phone,
+    .footer-phone,
+    .footer-email,
+    .contacts-phone,
+    .contacts-email,
+    .review-card-link,
+    .sell-coin-clear
+  ):not(:disabled, [aria-disabled="true"]):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  :is(
+    .header-catalog-btn,
+    .header-cart,
+    .header-menu-toggle,
+    .header-menu-catalog,
+    .footer-catalog-link,
+    .slider-item-link,
+    .catalog-card-cart,
+    .product-add,
+    .storefront-catalog-link,
+    .login-primary,
+    .account-personal-save,
+    .cart-checkout,
+    .checkout-confirm,
+    .order-confirmed-view,
+    .about-button,
+    .contacts-submit,
+    .warranty-support-link,
+    .auction-submit,
+    .sell-coin-submit,
+    .callback-submit
+  ):not(:disabled, [aria-disabled="true"]):hover {
+    background-color: var(--color-orange-hover);
+    filter: none;
+  }
+
+  :is(
+    .catalog-link,
+    .reviews-link,
+    .catalog-filter-more,
+    .catalog-filter-reset,
+    .catalog-show-more,
+    .delivery-pickup button,
+    .news-more,
+    .post-contact-link,
+    .favorites-login-link,
+    .order-confirmed-shop
+  ):not(:disabled, [aria-disabled="true"]):hover {
+    background-color: #363636;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a[href], button, summary) {
+      transition: background-color 160ms ease, filter 160ms ease;
+    }
+
+    .header-menu .header-nav a {
+      transition: color 160ms ease;
+    }
+  }
 }
 
 @media (max-width: 639px) {
@@ -349,10 +447,6 @@ input[type="checkbox"]:disabled {
 
 .header-nav a {
   white-space: nowrap;
-}
-
-.header-nav:not(.header-actions) a:hover {
-  color: var(--color-accent-text);
 }
 
 .header-actions {

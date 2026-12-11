@@ -251,10 +251,6 @@
   text-align: center;
 }
 
-.news-more:hover {
-  background: #393939;
-}
-
 .news-end {
   display: grid;
   place-items: center;

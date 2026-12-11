@@ -241,10 +241,6 @@
   text-align: center;
 }
 
-.warranty-support-link:hover {
-  filter: brightness(0.94);
-}
-
 .warranty-support-link img {
   flex: 0 0 auto;
   filter: brightness(0) invert(1);

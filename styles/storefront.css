@@ -106,10 +106,6 @@
   text-align: center;
 }
 
-.storefront-button:hover {
-  filter: brightness(0.94);
-}
-
 .storefront-catalog-link {
   width: min(100%, 300px);
   background: var(--color-orange);

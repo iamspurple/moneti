@@ -237,10 +237,6 @@
   font-weight: 600;
 }
 
-.contacts-submit:hover {
-  filter: brightness(0.94);
-}
-
 .contacts-form-status:not(:empty) {
   margin-top: 12px;
   color: var(--contacts-copy);

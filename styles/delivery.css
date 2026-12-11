@@ -189,10 +189,6 @@
   font-weight: 600;
 }
 
-.delivery-pickup button:hover {
-  background: #303030;
-}
-
 .delivery-pickup button:focus-visible {
   outline-color: #1e1e1e;
 }

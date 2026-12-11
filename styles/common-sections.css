@@ -303,6 +303,19 @@
   outline-offset: -3px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .sell-coin-trigger:not(:disabled):hover .sell-coin-chevron {
+    background: rgb(255 255 255 / 27%);
+  }
+
+  @media (max-width: 1023px) {
+    .sell-coin-trigger:not(:disabled):hover {
+      background-color: var(--color-orange-hover);
+      filter: none;
+    }
+  }
+}
+
 .sell-coin-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
